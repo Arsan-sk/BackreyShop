@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (Design Tokens) ── */
+:root {
+  --color-ivory: #F7F2EA;
+  --color-cream: #EFE5D6;
+  --color-cocoa: #2A211C;
+  --color-warm-brown: #5A4032;
+  --color-caramel: #B98255;
+  --color-butter: #E7C98C;
+  --color-berry: #8B4D58;
+  --color-white: #FFFFFF;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-base: 0.4s var(--ease-out-expo);
+  --transition-slow: 0.8s var(--ease-out-expo);
+}
+
+/* ── Base Resets ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ivory);
+  color: var(--color-cocoa);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+/* ── Typography Utility ── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ── Label Style ── */
+.label {
+  @apply text-xs font-medium tracking-[0.2em] uppercase;
+  font-family: var(--font-body);
+  color: var(--color-caramel);
+}
+
+/* ── Section Padding ── */
+.section-padding {
+  @apply px-5 md:px-10 lg:px-16 xl:px-24;
+}
+
+/* ── Button Styles ── */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-medium text-sm transition-all duration-300;
+  background-color: var(--color-cocoa);
+  color: var(--color-ivory);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-warm-brown);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(42, 33, 28, 0.15);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-medium text-sm transition-all duration-300;
+  border: 1.5px solid var(--color-cocoa);
+  color: var(--color-cocoa);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-cocoa);
+  color: var(--color-ivory);
+}
+
+.btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-medium text-sm transition-all duration-300;
+  background-color: #25D366;
+  color: #fff;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1da851;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.2);
+}
+
+/* ── Card Hover ── */
+.card-hover {
+  @apply transition-all duration-500;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(42, 33, 28, 0.08);
+}
+
+/* ── Scroll Indicator ── */
+.scroll-indicator {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ── Video Overlay Gradient ── */
+.video-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(42, 33, 28, 0.1) 0%,
+    rgba(42, 33, 28, 0.25) 40%,
+    rgba(42, 33, 28, 0.6) 75%,
+    rgba(42, 33, 28, 0.85) 100%
+  );
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cream);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-caramel);
+}
+
+/* ── Safe Area for Mobile ── */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── FAQ Accordion ── */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-out-expo), padding 0.4s var(--ease-out-expo);
+}
+
+.faq-answer.open {
+  max-height: 300px;
+  padding-bottom: 1.25rem;
+}
+
+/* ── Mobile Action Bar ── */
+.mobile-action-bar {
+  @apply fixed bottom-0 left-0 right-0 z-50 flex items-center justify-center gap-3 px-5 py-3 md:hidden;
+  background: rgba(247, 242, 234, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(185, 130, 85, 0.15);
+}
+
+/* ── Product Grid ── */
+.product-grid {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+/* ── Category Filter ── */
+.category-filter {
+  @apply flex gap-2 overflow-x-auto pb-2;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.category-filter::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Image Aspect Ratios ── */
+.aspect-product {
+  aspect-ratio: 4/5;
+}
+
+.aspect-category {
+  aspect-ratio: 3/4;
+}
+
+/* ── Story Section ── */
+.story-section {
+  min-height: 400vh;
+}
+
+.story-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
