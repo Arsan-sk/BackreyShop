@@ -64,7 +64,7 @@ export default function Navbar() {
   return (
     <>
       <motion.header className="fixed left-0 right-0 top-0 z-[80]" animate={{ y: visible ? 0 : -110 }} transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}>
-        <nav className="mx-auto hidden h-16 max-w-[920px] items-center justify-between rounded-full px-5 text-cocoa shadow-sm transition-colors duration-400 md:flex md:mt-4 md:h-[56px]" style={{ background: dark ? 'rgba(42,33,28,.55)' : 'rgba(247,242,234,.78)', backdropFilter: 'blur(20px) saturate(1.2)', color: dark ? '#F7F2EA' : '#2A211C' }}>
+        <nav className="mx-auto hidden h-16 max-w-[920px] items-center justify-between rounded-full px-5 text-cocoa shadow-sm transition-colors duration-400 lg:flex lg:mt-4 lg:h-[56px]" style={{ background: dark ? 'rgba(42,33,28,.55)' : 'rgba(247,242,234,.78)', backdropFilter: 'blur(20px) saturate(1.2)', color: dark ? '#F7F2EA' : '#2A211C' }}>
           <TransitionLink to="/" className="font-display text-xl">{business.name}</TransitionLink>
           <div className="flex items-center gap-7">
             {links.slice(1, 4).map(([label, to]) => (
@@ -76,7 +76,7 @@ export default function Navbar() {
             <a href={getWhatsAppUrl(whatsappMessages.general)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-cocoa px-5 text-sm text-ivory">Enquire</a>
           </div>
         </nav>
-        <div className="flex h-16 items-center justify-between px-4 md:hidden" style={{ background: dark ? 'transparent' : 'rgba(247,242,234,.90)', backdropFilter: dark ? undefined : 'blur(20px)' }}>
+        <div className="flex h-16 items-center justify-between px-4 lg:hidden" style={{ background: dark ? 'transparent' : 'rgba(247,242,234,.90)', backdropFilter: dark ? undefined : 'blur(20px)' }}>
           <TransitionLink to="/" className="font-display text-lg" style={{ color: dark ? '#F7F2EA' : '#2A211C' }}>{business.name}</TransitionLink>
           <button ref={triggerRef} onClick={() => setOpen(true)} aria-expanded={open} aria-label="Open menu" className="grid h-11 w-11 place-items-center rounded-full" style={{ background: dark ? 'rgba(42,33,28,.55)' : 'rgba(247,242,234,.95)', color: dark ? '#F7F2EA' : '#2A211C' }}><Menu size={20} /></button>
         </div>
@@ -85,7 +85,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <>
-            <motion.button aria-label="Close menu" className="fixed inset-0 z-[90] bg-cocoa/50 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+            <motion.button aria-label="Close menu" className="fixed inset-0 z-[90] bg-cocoa/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
             <motion.aside
               drag={window.innerWidth < 768 ? 'y' : false}
               dragConstraints={{ top: 0, bottom: 0 }}

@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Heart, Sparkles, Award, BookOpen } from 'lucide-react'
 import { bakerStory, business } from '../data/siteData'
+import FallbackImage from '../components/ui/FallbackImage'
 
 export default function About() {
   const heroRef = useRef(null)
@@ -31,11 +32,11 @@ export default function About() {
         </motion.div>
       </section>
 
-      {/* Story + Portrait */}
+      {/* Story + baking process image */}
       <section className="section-padding py-section bg-cream/30">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-            {/* Portrait */}
+            {/* Baking process image */}
             <motion.div
               ref={storyRef}
               initial={{ opacity: 0, scale: 0.95 }}
@@ -43,9 +44,9 @@ export default function About() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-cream shadow-xl shadow-cocoa/5">
-                <img
+                <FallbackImage
                   src={bakerStory.image}
-                  alt="Artisan baker at work in kitchen"
+                  alt="Hands icing a cake"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

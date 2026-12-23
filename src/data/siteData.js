@@ -18,7 +18,7 @@ export const business = {
 }
 
 export const heroChapters = [
-  { id: 'landing', slot: 'h0-landing', focalDesktop: { x: 50, y: 58 }, focalMobile: { x: 50, y: 58 }, textPos: 'top-left', scrim: 'top', alt: 'A cake topped with berries on a cake stand' },
+  { id: 'landing', slot: 'h4-decorate', focalDesktop: { x: 52, y: 48 }, focalMobile: { x: 52, y: 48 }, textPos: 'center-left', scrim: 'full', alt: 'Hands finishing a cake with icing' },
   { id: 'ingredients', slot: 'h1-ingredients', focalDesktop: { x: 50, y: 50 }, focalMobile: { x: 50, y: 50 }, textPos: 'bottom-left', scrim: 'bottom', label: '01 · INGREDIENTS', headline: 'It starts with good ingredients.', supporting: 'Fresh, simple, and chosen with care.', alt: 'Baking ingredients including eggs, flour and butter on a table' },
   { id: 'mix', slot: 'h2-mix', focalDesktop: { x: 50, y: 50 }, focalMobile: { x: 50, y: 50 }, textPos: 'bottom-left', scrim: 'bottom', label: '02 · MIX', headline: 'Then the batter comes together.', supporting: 'Measured by hand, mixed with patience.', alt: 'Cake batter being whisked in a bowl' },
   { id: 'bake', slot: 'h3-bake', focalDesktop: { x: 50, y: 52 }, focalMobile: { x: 50, y: 52 }, textPos: 'bottom-left', scrim: 'bottom', label: '03 · BAKE', headline: "The part you can't rush.", supporting: 'Every layer is baked, cooled and prepared properly.', alt: 'Cake baking in an oven' },
@@ -49,16 +49,16 @@ export const categories = [
   { id: 'birthday', name: 'Birthday Cakes', description: 'Made for the candles', image: '/images/categories/birthday.jpg', focal: {x:50,y:55}, alt:'Birthday cake', enabled: true, order: 2, phrase: 'Made for the candles.' },
   { id: 'celebration', name: 'Celebration Cakes', description: 'For the moments worth remembering', image: '/images/categories/celebration.jpg', enabled: true, order: 3, phrase: 'For the moments worth remembering.' },
   { id: 'bento', name: 'Bento Cakes', description: 'Tiny, personal, unforgettable', image: '/images/categories/bento.jpg', enabled: true, order: 4, phrase: 'Tiny, personal, unforgettable.' },
-  { id: 'cupcakes', name: 'Cupcakes', description: 'Small indulgences, big smiles', image: '/images/categories/cupcakes.jpg', enabled: true, order: 5, phrase: 'Small indulgences, big smiles.' },
+  { id: 'cupcakes', name: 'Cupcakes', description: 'Small indulgences, big smiles', image: '/images/creations/cupcake-box.jpg', enabled: true, order: 5, phrase: 'Small indulgences, big smiles.' },
   { id: 'brownies', name: 'Brownies', description: 'Rich, fudgy, irresistible', image: '/images/categories/brownies.jpg', enabled: true, order: 6, phrase: 'Rich, fudgy, irresistible.' },
   { id: 'desserts', name: 'Dessert Boxes', description: 'A curated box of happiness', image: '/images/categories/desserts.jpg', enabled: true, order: 7, phrase: 'A curated box of happiness.' },
 ]
 
 // ── Products (sample data — clearly marked as samples) ──
 export const products = [
-  { id: 1, name: 'Chocolate Truffle Cake', category: 'custom', description: 'Layers of rich dark chocolate ganache with a velvety sponge.', images: ['/images/creations/chocolate-truffle.jpg'], price: null, priceLabel: 'Starting from ₹500', customizable: true, featured: true, enabled: true },
-  { id: 2, name: 'Strawberry Bliss', category: 'birthday', description: 'Fresh strawberries layered with cream cheese frosting on a vanilla sponge.', images: ['/images/creations/strawberry-bliss.jpg'], price: null, priceLabel: 'Starting from ₹600', customizable: true, featured: true, enabled: true },
-  { id: 3, name: 'Red Velvet Dream', category: 'celebration', description: 'Classic red velvet with cream cheese frosting — a timeless favourite.', images: ['/images/creations/red-velvet.jpg'], price: null, priceLabel: 'Starting from ₹550', customizable: true, featured: true, enabled: true },
+  { id: 1, name: 'Chocolate Truffle Cake', category: 'custom', description: 'Layers of rich dark chocolate ganache with a velvety sponge.', images: ['/images/creations/chocolate-truffle.jpg'], imageUrl: 'https://images.unsplash.com/photo-1662687923931-18c60d75b2fe?auto=format&fit=crop&w=1400&q=85', price: null, priceLabel: 'Starting from ₹500', customizable: true, featured: true, enabled: true },
+  { id: 2, name: 'Strawberry Bliss', category: 'birthday', description: 'Fresh strawberries layered with cream cheese frosting on a vanilla sponge.', images: ['/images/creations/strawberry-bliss.jpg'], imageUrl: 'https://images.unsplash.com/photo-1611292995678-b5cbfa9b47c4?auto=format&fit=crop&w=1400&q=85', price: null, priceLabel: 'Starting from ₹600', customizable: true, featured: true, enabled: true },
+  { id: 3, name: 'Red Velvet Dream', category: 'celebration', description: 'Classic red velvet with cream cheese frosting — a timeless favourite.', images: ['/images/creations/red-velvet.jpg'], imageUrl: 'https://www.cakebox.com/media/catalog/product/s/q/sq245.png?bg-color=255%2C255%2C255&canvas=890%3A750&fit=bounds&format=jpeg&height=750&optimize=high&width=890', price: null, priceLabel: 'Starting from ₹550', customizable: true, featured: true, enabled: true },
   { id: 4, name: 'Bento Surprise', category: 'bento', description: 'A tiny cake that says everything. Personalised for your someone special.', images: ['/images/creations/bento-surprise.jpg'], price: null, priceLabel: 'Starting from ₹350', customizable: true, featured: true, enabled: true },
   { id: 5, name: 'Assorted Cupcake Box', category: 'cupcakes', description: 'Six handcrafted cupcakes in seasonal flavours. Perfect for sharing.', images: ['/images/creations/cupcake-box.jpg'], price: null, priceLabel: 'Starting from ₹400', customizable: false, featured: true, enabled: true },
   { id: 6, name: 'Fudge Brownie Box', category: 'brownies', description: 'Dense, fudgy brownies made with premium cocoa. Dangerously good.', images: ['/images/creations/brownie-box.jpg'], price: null, priceLabel: 'Starting from ₹300', customizable: false, featured: true, enabled: true },
@@ -87,7 +87,7 @@ export const bakerStory = {
   shortStory: 'It started in a home kitchen — with a love for baking and a desire to create something special for every celebration.',
   fullStory: 'What began as baking for family and friends grew into something more. Every cake is still made by hand, with the same care and attention that started it all. From selecting the best ingredients to the final touches of decoration, the process is personal — because every celebration deserves something made with heart.',
   values: ['Fresh ingredients', 'Handcrafted with care', 'Made to order', 'Personalised for you'],
-  image: '/images/baker/portrait.jpg',
+  image: '/images/story/h4-decorate-p-780.jpg',
 }
 
 // ── FAQ ──

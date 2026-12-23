@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { Star, Quote } from 'lucide-react'
-import { reviews, products, classes as classesData } from '../data/siteData'
+import { reviews } from '../data/siteData'
 import useBreakpoint from '../lib/useBreakpoint'
 
 export default function ReviewSection() {
@@ -21,8 +21,8 @@ export default function ReviewSection() {
         <div className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4" onScroll={(event) => setCurrent(Math.round(event.currentTarget.scrollLeft / (event.currentTarget.clientWidth * 0.82)))}>
           {enabled.map((review, index) => (
             <article key={review.id} className="flex w-[82vw] flex-none snap-center flex-col rounded-[24px] bg-ivory p-5">
-              <Quote className="mb-4 text-caramel/25" size={36} />
-              <blockquote className="font-display text-xl italic leading-snug">“{review.quote}”</blockquote>
+              <Quote className="mb-4 text-caramel/35" size={28} />
+              <blockquote className="font-display text-lg italic leading-snug">“{review.quote}”</blockquote>
               {review.rating && <div className="mt-5 flex gap-1">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} size={14} className="fill-caramel text-caramel" />)}</div>}
               <p className="mt-4 text-sm font-medium">{review.customerName}</p><p className="text-xs text-warm-brown/50">{review.occasion}</p>
               {review.source === 'Sample' && <span className="mt-3 w-fit rounded-full border border-caramel/30 px-2 py-1 text-[9px] uppercase tracking-wider text-caramel">Sample review</span>}
@@ -40,12 +40,15 @@ export default function ReviewSection() {
         <motion.div className="flex h-full" style={{ x: reduced ? 0 : x }}>
           {enabled.map((review, index) => (
             <article key={review.id} className="grid h-full w-[100vw] flex-none grid-cols-12 items-center gap-10 px-16">
-              <div className="col-span-5 h-[72svh] overflow-hidden rounded-[24px] bg-cocoa/10"><img src={(products[index]?.images?.[0]) || classesData[index]?.image || '/images/baker/portrait.jpg'} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
-              <div className="relative col-span-7">
-                <Quote className="absolute -top-20 left-0 text-caramel/8" size={180} />
-                <blockquote className="relative font-display text-[clamp(1.75rem,3.2vw,3.25rem)] italic leading-snug">“{review.quote}”</blockquote>
-                {review.rating && <div className="mt-8 flex gap-1">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} size={16} className="fill-caramel text-caramel" />)}</div>}
-                <p className="mt-4 text-sm font-medium">{review.customerName}</p><p className="text-xs text-warm-brown/50">{review.occasion}</p>
+              <div className="col-span-4 flex h-[60svh] flex-col justify-between rounded-[24px] bg-cocoa p-8 text-ivory">
+                <div className="flex items-center justify-between text-[10px] tracking-[.2em] text-butter"><span>SAMPLE NOTE</span><span>0{index + 1}</span></div>
+                <div><Quote className="mb-6 text-caramel" size={52} /><p className="font-display text-[clamp(1.75rem,2.7vw,2.75rem)] leading-[1.05]">A little sweetness, remembered.</p></div>
+                <p className="text-xs text-ivory/55">{review.occasion}</p>
+              </div>
+              <div className="col-span-8 px-4">
+                <blockquote className="font-display text-[clamp(1.75rem,3vw,3rem)] italic leading-snug">“{review.quote}”</blockquote>
+                {review.rating && <div className="mt-7 flex gap-1">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} size={15} className="fill-caramel text-caramel" />)}</div>}
+                <p className="mt-4 text-sm font-medium">{review.customerName}</p>
                 {review.source === 'Sample' && <span className="mt-3 inline-block rounded-full border border-caramel/30 px-2 py-1 text-[9px] uppercase tracking-wider text-caramel">Sample review</span>}
               </div>
             </article>

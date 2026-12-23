@@ -1,17 +1,23 @@
-import { useState, useMemo, useRef } from 'react'
+import { forwardRef, useCallback, useState, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { ArrowRight, MessageCircle, Filter } from 'lucide-react'
 import { products, categories, getWhatsAppUrl, whatsappMessages } from '../data/siteData'
+import FallbackImage from '../components/ui/FallbackImage'
 
-function ProductCard({ product, index }) {
+const ProductCard = forwardRef(function ProductCard({ product, index }, forwardedRef) {
   const ref = useRef(null)
+  const setCardRef = useCallback((node) => {
+    ref.current = node
+    if (typeof forwardedRef === 'function') forwardedRef(node)
+    else if (forwardedRef) forwardedRef.current = node
+  }, [forwardedRef])
   const isInView = useInView(ref, { once: true, margin: '-40px' })
   const imageSrc = product.images && product.images.length > 0 ? product.images[0] : null
 
   return (
     <motion.div
-      ref={ref}
+      ref={setCardRef}
       layout
       className="group card-hover rounded-2xl overflow-hidden bg-white flex flex-col"
       initial={{ opacity: 0, y: 30 }}
@@ -21,7 +27,7 @@ function ProductCard({ product, index }) {
     >
       <div className="aspect-product overflow-hidden bg-cream relative">
         {imageSrc ? (
-          <img
+          <FallbackImage
             src={imageSrc}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -64,7 +70,7 @@ function ProductCard({ product, index }) {
       </div>
     </motion.div>
   )
-}
+})
 
 export default function Creations() {
   const [searchParams, setSearchParams] = useSearchParams()

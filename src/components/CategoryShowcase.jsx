@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories } from '../data/siteData'
+import FallbackImage from './ui/FallbackImage'
 
 export default function CategoryShowcase() {
   const enabled = categories.filter((category) => category.enabled).sort((a, b) => a.order - b.order)
@@ -15,7 +16,7 @@ export default function CategoryShowcase() {
           Something for every celebration.
         </h2>
 
-        <div className="mt-10 hidden h-[min(78svh,720px)] gap-2 md:flex" role="tablist" aria-label="Cake categories">
+        <div className="mt-10 hidden h-[min(78svh,720px)] gap-2 lg:flex" role="tablist" aria-label="Cake categories">
           {enabled.map((category, index) => (
             <button
               key={category.id}
@@ -27,7 +28,7 @@ export default function CategoryShowcase() {
               onClick={() => setActive(index)}
               className={`relative overflow-hidden rounded-[20px] text-left transition-[flex] duration-[800ms] ease-[cubic-bezier(.16,1,.3,1)] ${active === index ? 'flex-[5.2]' : 'flex-1'}`}
             >
-              <img src={category.image} alt={category.name} className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${active === index ? 'scale-100 brightness-100' : 'scale-105 brightness-[.78] saturate-[.85]'}`} />
+              <FallbackImage src={category.image} alt={category.name} className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${active === index ? 'scale-100 brightness-100' : 'scale-105 brightness-[.78] saturate-[.85]'}`} />
               <div className="absolute inset-0 bg-gradient-to-t from-cocoa/75 via-transparent to-cocoa/10" />
               {active !== index ? (
                 <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-medium uppercase tracking-[.16em] text-ivory [writing-mode:vertical-rl] [rotate:180deg]">{category.name}</div>
@@ -43,23 +44,17 @@ export default function CategoryShowcase() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 md:hidden">
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:hidden">
           {enabled.map((category, index) => (
-            <button key={category.id} type="button" onClick={() => setActive(active === index ? -1 : index)} className={`overflow-hidden rounded-2xl text-left transition-[height] duration-500 ${active === index ? 'h-[58svh]' : 'h-[76px]'}`}>
-              <div className="relative h-full">
-                <img src={category.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-cocoa/45" />
-                <div className="absolute inset-x-0 top-0 flex h-[76px] items-center justify-between px-5 text-ivory">
-                  <span className="font-display text-xl">{category.name}</span><span className="text-xs text-butter">0{index + 1}</span>
-                </div>
-                {active === index && (
-                  <div className="absolute bottom-7 left-5 right-5 text-ivory">
-                    <p className="font-display text-2xl italic text-butter">{category.phrase}</p>
-                    <Link to={`/creations?category=${category.id}`} className="mt-4 inline-flex items-center gap-2 text-sm">Explore <ArrowRight size={15} /></Link>
-                  </div>
-                )}
-              </div>
-            </button>
+            <Link key={category.id} to={`/creations?category=${category.id}`} className={`group relative aspect-[4/4.6] overflow-hidden rounded-[18px] text-left ${enabled.length % 2 && index === enabled.length - 1 ? 'col-span-2 aspect-[2/1]' : ''}`}>
+              <FallbackImage src={category.image} alt={category.alt || category.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 bg-gradient-to-t from-cocoa/80 via-cocoa/10 to-cocoa/10" />
+              <span className="absolute right-3 top-3 text-[10px] tracking-[.15em] text-ivory/80">0{index + 1}</span>
+              <span className="absolute bottom-4 left-4 right-3 text-ivory">
+                <span className="block font-display text-lg leading-tight">{category.name}</span>
+                <span className="mt-1 block text-[10px] leading-snug text-ivory/75">{category.phrase}</span>
+              </span>
+            </Link>
           ))}
         </div>
       </div>

@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion'
 import { ArrowRight, MessageCircle, Clock, Users, BookOpen } from 'lucide-react'
 import { classes as classesData, getWhatsAppUrl, whatsappMessages, reviews } from '../data/siteData'
 import FAQ from '../components/FAQ'
+import FallbackImage from '../components/ui/FallbackImage'
 
 function ClassCard({ cls, index }) {
   const ref = useRef(null)
@@ -19,7 +20,7 @@ function ClassCard({ cls, index }) {
       {/* Image */}
       <div className="aspect-video bg-cream overflow-hidden relative">
         {cls.image ? (
-          <img
+          <FallbackImage
             src={cls.image}
             alt={cls.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -179,6 +180,7 @@ export default function Classes() {
                   <footer className="text-sm text-warm-brown/50 not-italic mt-3">
                     — {review.customerName}
                   </footer>
+                  {review.source === 'Sample' && <span className="mt-3 inline-block rounded-full border border-caramel/30 px-2 py-1 text-[9px] uppercase tracking-wider text-caramel">Sample review</span>}
                 </motion.blockquote>
               ))}
             </div>

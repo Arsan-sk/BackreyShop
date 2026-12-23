@@ -1,31 +1,36 @@
-import { useEffect, useRef, useState } from 'react'
-import { Heart, Instagram, MessageCircle, Phone, MapPin } from 'lucide-react'
+import { Instagram, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { business, getWhatsAppUrl, whatsappMessages } from '../data/siteData'
 import TransitionLink from './TransitionLink'
-import useBreakpoint from '../lib/useBreakpoint'
+
+const footerLinks = [
+  ['Creations', '/creations'],
+  ['Classes', '/classes'],
+  ['Our story', '/about'],
+  ['Contact', '/contact'],
+]
 
 export default function Footer() {
-  const ref = useRef(null)
-  const [active, setActive] = useState(false)
-  const { isMobile, reduceMotion } = useBreakpoint()
-  useEffect(() => {
-    if (!ref.current) return
-    const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0.15 })
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <footer ref={ref} className={`relative z-0 bg-cocoa pb-[calc(88px+env(safe-area-inset-bottom))] text-ivory md:pb-12 ${!isMobile && !reduceMotion ? 'sticky bottom-0' : ''}`}>
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-16 md:py-20">
-        <div className="grid gap-10 border-b border-ivory/10 pb-12 md:grid-cols-12">
-          <div className="md:col-span-5"><h2 className="font-display text-3xl">{business.name}</h2><p className="mt-3 max-w-sm text-sm text-ivory/60">{business.description}</p><p className="mt-5 flex items-center gap-2 text-sm text-ivory/50"><MapPin size={14} />{business.location}</p></div>
-          <div className="md:col-span-3"><p className="mb-5 text-xs tracking-[0.2em] text-caramel">EXPLORE</p><div className="flex flex-col gap-3 text-sm text-ivory/60">{[['Home','/'],['Creations','/creations'],['Classes','/classes'],['About','/about']].map(([label,to]) => <TransitionLink key={to} to={to}>{label}</TransitionLink>)}</div></div>
-          <div className="md:col-span-4"><p className="mb-5 text-xs tracking-[0.2em] text-caramel">GET IN TOUCH</p><div className="flex flex-col gap-3 text-sm text-ivory/60"><a href={getWhatsAppUrl(whatsappMessages.general)} className="flex min-h-11 items-center gap-2"><MessageCircle size={14}/>WhatsApp</a><a href={business.instagram} className="flex min-h-11 items-center gap-2"><Instagram size={14}/>Instagram</a><a href={`tel:${business.phone.replace(/\s/g,'')}`} className="flex min-h-11 items-center gap-2"><Phone size={14}/>{business.phone}</a></div></div>
+    <footer className="relative z-10 bg-cocoa pb-[calc(84px+env(safe-area-inset-bottom))] text-ivory md:pb-0">
+      <div className="mx-auto max-w-7xl px-5 py-9 sm:px-8 md:px-16 md:py-10">
+        <div className="flex flex-col gap-8 border-b border-ivory/12 pb-7 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-[10px] tracking-[.22em] text-butter">HANDMADE IN BHIWANDI</p>
+            <TransitionLink to="/" className="mt-2 block font-display text-3xl leading-none">{business.name}</TransitionLink>
+            <p className="mt-2 max-w-sm text-xs leading-relaxed text-ivory/60">Cakes and little moments, made with care.</p>
+          </div>
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm text-ivory/75 sm:flex sm:flex-wrap sm:gap-6">
+            {footerLinks.map(([label, to]) => <TransitionLink key={to} to={to} className="transition-colors hover:text-butter">{label}</TransitionLink>)}
+          </nav>
+          <a href={getWhatsAppUrl(whatsappMessages.general)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-ivory px-5 text-sm font-medium text-cocoa md:self-auto"><MessageCircle size={16} /> Start an order</a>
         </div>
-        <div className="mt-8 flex items-center justify-between text-xs text-ivory/30"><span>© {new Date().getFullYear()} {business.name}</span><span className="flex items-center gap-2">Handcrafted with <Heart size={14} className="text-caramel" fill="currentColor" /></span></div>
-        <div aria-hidden="true" className="mt-10 overflow-hidden whitespace-nowrap text-center font-display text-[clamp(4.5rem,21vw,20rem)] font-light leading-[0.72] text-ivory">
-          {['S','1','9',' ','C','a','k','e','s'].map((letter, index) => <span key={index} className={`inline-block transition-all duration-400 ${active && isMobile ? 'scale-105 text-butter' : ''}`} style={{ transitionDelay: active && isMobile ? `${index * 0.1}s` : '0s' }}>{letter}</span>)}
+        <div className="flex flex-col gap-4 pt-5 text-xs text-ivory/55 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2"><MapPin size={14} className="shrink-0 text-caramel" />{business.location}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={business.instagram} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-2 hover:text-ivory"><Instagram size={14} /> Instagram</a>
+            <a href={`tel:${business.phone.replace(/\s/g, '')}`} className="inline-flex min-h-9 items-center gap-2 hover:text-ivory"><Phone size={14} /> {business.phone}</a>
+            <span>© {new Date().getFullYear()} {business.name}</span>
+          </div>
         </div>
       </div>
     </footer>

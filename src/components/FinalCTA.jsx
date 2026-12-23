@@ -16,9 +16,10 @@ export default function FinalCTA() {
 
   if (isMobile) {
     return (
-      <section data-final-cta data-nav-theme="dark" className="relative h-[110svh] overflow-hidden bg-cocoa">
+      <section data-final-cta data-nav-theme="dark" className="relative h-[100svh] min-h-[660px] overflow-hidden bg-cocoa">
         <StoryPicture slot="cta-final" alt="A celebration cake on a table" focalDesktop={{ x: 50, y: 55 }} focalMobile={{ x: 50, y: 55 }} loading="lazy" />
         <ImageScrim variant="bottom" />
+        <CelebrationGlow />
         <div className="absolute bottom-[calc(16px+env(safe-area-inset-bottom))] left-4 right-4 z-10 rounded-[24px] border border-ivory/12 bg-cocoa/55 p-5 text-ivory backdrop-blur-[14px]">
           <h2 className="font-display text-[clamp(2.75rem,12vw,4.25rem)] leading-[0.92]">So… what are we <em className="text-butter">celebrating?</em></h2>
           <p className="mt-4 text-base text-ivory/92">Tell us what you are imagining, and let us make it memorable.</p>
@@ -32,12 +33,13 @@ export default function FinalCTA() {
   }
 
   return (
-    <section ref={ref} data-final-cta data-nav-theme="dark" className="h-[160vh] bg-ivory">
+    <section ref={ref} data-final-cta data-nav-theme="dark" className="h-[160vh] bg-cocoa">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div className="absolute inset-0" style={{ clipPath: reduced ? 'circle(85vmax at 50% 55%)' : clip, WebkitClipPath: reduced ? 'circle(85vmax at 50% 55%)' : clip }}>
           <motion.div className="absolute inset-0" initial={{ scale: 1.1 }} whileInView={{ scale: 1 }} transition={{ duration: 1.4, ease: [0.16,1,0.3,1] }}><StoryPicture slot="cta-final" alt="A celebration cake on a table" focalDesktop={{ x: 50, y: 55 }} focalMobile={{ x: 50, y: 55 }} loading="lazy" /></motion.div>
           <ImageScrim variant="full" />
         </motion.div>
+        <CelebrationGlow />
         <div className="absolute inset-0 z-10 flex items-center justify-center px-16 text-center text-ivory">
           <div className="max-w-5xl">
             <h2 className="font-display text-[clamp(2.75rem,7.5vw,7rem)] leading-[0.92] [text-shadow:0_1px_2px_rgba(0,0,0,.35),0_8px_32px_rgba(0,0,0,.35)]">So… what are we <em className="text-butter">celebrating?</em></h2>
@@ -50,5 +52,17 @@ export default function FinalCTA() {
         </div>
       </div>
     </section>
+  )
+}
+
+function CelebrationGlow() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+      <span className="absolute left-[12%] top-[18%] h-48 w-48 rounded-full bg-caramel/15 blur-[90px]" />
+      <span className="absolute bottom-[12%] right-[14%] h-56 w-56 rounded-full bg-butter/10 blur-[100px]" />
+      <span className="absolute left-[22%] top-[28%] h-1 w-1 rounded-full bg-butter shadow-[0_0_14px_5px_rgba(231,201,140,.6)]" />
+      <span className="absolute right-[24%] top-[21%] h-1 w-1 rounded-full bg-ivory shadow-[0_0_12px_4px_rgba(247,242,234,.42)]" />
+      <span className="absolute bottom-[26%] left-[17%] h-1 w-1 rounded-full bg-butter shadow-[0_0_14px_5px_rgba(231,201,140,.5)]" />
+    </div>
   )
 }

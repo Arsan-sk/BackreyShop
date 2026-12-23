@@ -1,21 +1,41 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { products, getWhatsAppUrl, whatsappMessages } from '../data/siteData'
 import useBreakpoint from '../lib/useBreakpoint'
 import TransitionLink from './TransitionLink'
 
+function CreationImage({ src, alt, className = '' }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return (
+      <div role="img" aria-label={`${alt} image unavailable`} className={`relative grid place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_25%,#fffaf1_0%,#ead7b5_100%)] ${className}`}>
+        <span aria-hidden="true" className="absolute left-[18%] top-[18%] h-2 w-2 rounded-full bg-white/70" />
+        <span aria-hidden="true" className="absolute right-[20%] top-[32%] h-1.5 w-1.5 rounded-full bg-caramel/50" />
+        <div aria-hidden="true" className="relative mt-6 h-[42%] w-[58%] rounded-t-[40%] bg-gradient-to-b from-[#fff8ed] to-[#dfc4a0] shadow-[0_16px_30px_rgba(76,50,32,.16)]">
+          <span className="absolute -bottom-[18%] left-[-8%] h-[26%] w-[116%] rounded-[50%] bg-caramel/75" />
+          <span className="absolute left-1/2 top-[-22%] h-[30%] w-[30%] -translate-x-1/2 rounded-full bg-berry/70" />
+          <span className="absolute -bottom-[31%] left-[-19%] h-3 w-[138%] rounded-full bg-white/75" />
+        </div>
+        <span className="absolute bottom-3 left-3 right-3 text-center text-[9px] font-medium uppercase tracking-[.18em] text-cocoa/50">Fresh from our kitchen</span>
+      </div>
+    )
+  }
+  return <img src={src} onError={() => setFailed(true)} alt={alt} loading="lazy" decoding="async" className={className} />
+}
+
 function FeaturedDesktopCard({ product, index, count, progress, reduced }) {
+  const image = product.imageUrl || product.images[0]
   const scale = useTransform(progress, [0, 1], [1, 1 - (count - 1 - index) * 0.025])
   const y = useTransform(progress, [0, 1], [0, -10])
-  const brightness = useTransform(progress, [0, 1], [1, 0.9])
+  const surface = index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'
   return (
     <motion.article
-      className={`sticky mb-8 grid h-[min(78svh,740px)] grid-cols-12 overflow-hidden rounded-[28px] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-butter/25'}`}
-      style={{ top: `calc(88px + ${index * 16}px)`, scale: reduced ? 1 : scale, y: reduced ? 0 : y, filter: reduced ? undefined : brightness }}
+      className={`sticky mb-8 grid h-[min(78svh,740px)] grid-cols-12 overflow-hidden rounded-[28px] ${surface}`}
+      style={{ top: `calc(88px + ${index * 16}px)`, scale: reduced ? 1 : scale, y: reduced ? 0 : y }}
     >
       <div className={`${index % 2 ? 'col-start-6 col-span-7' : 'col-span-7'} overflow-hidden`}>
-        <motion.img src={product.images[0]} alt={product.name} loading="lazy" className="h-[112%] w-full -translate-y-[6%] object-cover" initial={{ clipPath: 'inset(0 0 100% 0 round 20px)' }} whileInView={{ clipPath: 'inset(0 0 0 0 round 20px)' }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.16,1,0.3,1] }} style={{ objectPosition: `${product.focal?.x ?? 50}% ${product.focal?.y ?? 55}%` }} />
+        <CreationImage src={image} alt={product.name} className="h-[112%] w-full -translate-y-[6%] object-cover" />
       </div>
       <div className={`${index % 2 ? 'col-start-1 col-end-6 row-start-1' : 'col-span-5'} flex flex-col justify-center p-10`}>
         <span className="font-display text-[clamp(5rem,10vw,9rem)] leading-[0.75] text-caramel/90 italic">{String(index + 1).padStart(2, '0')}</span>
@@ -48,25 +68,23 @@ export default function FeaturedCreations() {
           <p className="label mb-3">OUR CREATIONS</p>
           <h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">A little difficult to resist.</h2>
         </div>
-        <div className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 scrollbar-none" style={{ scrollbarWidth: 'none' }}>
+        <div className="mt-7 grid grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-6">
           {featured.map((product, index) => (
-            <article key={product.id} className={`flex h-[76svh] max-h-[620px] min-h-[520px] flex-none snap-center flex-col overflow-hidden rounded-[24px] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-butter/25'} w-[82vw]`}>
-              <div className="h-[52svh] max-h-[360px] min-h-[260px] overflow-hidden">
-                <img src={product.images[0]} alt={product.name} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: `${product.focal?.x ?? 50}% ${product.focal?.y ?? 55}%` }} />
+            <article key={product.id} className={`overflow-hidden rounded-[20px] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
+              <div className="aspect-[4/4.4] overflow-hidden">
+                <CreationImage src={product.imageUrl || product.images[0]} alt={product.name} className="h-full w-full object-cover" />
               </div>
-              <div className="flex min-h-0 flex-1 flex-col p-4">
-                <span className="font-display text-[2.25rem] leading-none text-caramel italic">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="mt-1 font-display text-[1.5rem] leading-tight">{product.name}</h3>
-                <p className="mt-1 line-clamp-1 text-xs text-warm-brown/60">{product.description}</p>
-                <p className="mt-2 text-xs text-warm-brown/50">{product.priceLabel}</p>
-                <div className="mt-auto grid grid-cols-[1fr_auto] gap-2">
-                  <a href={getWhatsAppUrl(whatsappMessages.product(product.name))} target="_blank" rel="noreferrer" className="flex min-h-11 items-center justify-center rounded-full bg-cocoa text-xs text-ivory">Order on WhatsApp</a>
-                  <TransitionLink to="/creations" className="flex min-h-11 items-center px-3 text-xs">Details <ArrowRight className="ml-1" size={14} /></TransitionLink>
-                </div>
+              <div className="p-3 sm:p-4">
+                <span className="font-display text-xl leading-none text-caramel italic">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="mt-1 font-display text-lg leading-tight sm:text-xl">{product.name}</h3>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-warm-brown/60 sm:text-xs">{product.description}</p>
+                <p className="mt-2 text-[10px] text-warm-brown/55 sm:text-xs">{product.priceLabel}</p>
+                <a href={getWhatsAppUrl(whatsappMessages.product(product.name))} target="_blank" rel="noreferrer" className="mt-3 flex min-h-10 items-center justify-center rounded-full bg-cocoa px-2 text-[10px] text-ivory sm:text-xs">Order on WhatsApp</a>
               </div>
             </article>
           ))}
         </div>
+        <div className="mt-6 px-4"><TransitionLink to="/creations" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-cocoa/20 text-sm">See all creations <ArrowRight size={15} /></TransitionLink></div>
       </section>
     )
   }

@@ -1,5 +1,13 @@
+import useImageFallback from '../../lib/useImageFallback'
+
 export default function StoryPicture({ slot, alt, focalDesktop = { x: 50, y: 50 }, focalMobile = { x: 50, y: 50 }, fetchPriority = 'auto', loading = 'lazy', className = '' }) {
   const base = `/images/story/${slot}`
+  const image = useImageFallback(`${base}-p-780.jpg`)
+
+  if (image.src !== `${base}-p-780.jpg`) {
+    return <img src={image.src} onError={image.onError} alt={alt} loading={loading} decoding="async" className={`h-full w-full object-cover ${className}`} />
+  }
+
   return (
     <picture className={className}>
       <source media="(min-width:768px)" type="image/avif" srcSet={`${base}-l-768.avif 768w, ${base}-l-1280.avif 1280w, ${base}-l-1920.avif 1920w, ${base}-l-2560.avif 2560w`} sizes="100vw" />
@@ -13,7 +21,8 @@ export default function StoryPicture({ slot, alt, focalDesktop = { x: 50, y: 50 
         height="1387"
         loading={loading}
         decoding="async"
-        fetchPriority={fetchPriority}
+        fetchpriority={fetchPriority}
+        onError={image.onError}
         className="h-full w-full object-cover"
         style={{ '--focal-mobile-x': `${focalMobile.x}%`, '--focal-mobile-y': `${focalMobile.y}%`, '--focal-desktop-x': `${focalDesktop.x}%`, '--focal-desktop-y': `${focalDesktop.y}%`, objectPosition: `var(--focal-mobile-x) var(--focal-mobile-y)` }}
       />

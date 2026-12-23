@@ -1,6 +1,6 @@
 # Photography credits
 
-The story and final-CTA photographs are sourced from Pexels and licensed under the Pexels License.
+The story, final-CTA, product, and class photographs are sourced from Pexels and licensed under the Pexels License.
 
 | Slot | Pexels photo | Source |
 |---|---|---|
@@ -11,3 +11,7 @@ The story and final-CTA photographs are sourced from Pexels and licensed under t
 | h4-decorate | Person putting icing on a cake | https://www.pexels.com/photo/person-putting-icing-on-a-cake-8477968/ |
 | h5-celebrate | Cake and candle on table | https://www.pexels.com/photo/cake-and-candle-on-table-1959320/ |
 | cta-final | Decorated cake and candles on a table | https://www.pexels.com/photo/decorated-cake-and-candles-on-a-table-17132425/ |
+| Assorted Cupcake Box | Colorful cupcakes | https://www.pexels.com/photo/colorful-cupcakes-20677473/ |
+| Dessert Platter | Brownies with assorted toppings on a tray | https://www.pexels.com/photo/brownies-with-assorted-toppings-on-the-tray-12742503/ |
+| Dessert Boxes category | Assorted desserts platter with pastries and tarts | https://www.pexels.com/photo/assorted-desserts-platter-with-pastries-and-tarts-40156944/ |
+| Fundamentals of Baking | Woman preparing dough at a cooking class | https://www.pexels.com/photo/close-up-of-woman-preparing-a-dough-at-a-cooking-class-17450216/ |
