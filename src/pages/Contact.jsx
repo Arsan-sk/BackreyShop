@@ -14,7 +14,7 @@ export default function Contact() {
   const enabledChannels = orderChannels.filter(c => c.enabled).sort((a, b) => a.priority - b.priority)
 
   return (
-    <motion.main data-nav-theme="light" className="pt-20 md:pt-24" initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+    <motion.main data-nav-theme="light" className="pt-[calc(5rem+env(safe-area-inset-top))] md:pt-24" initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
       {/* Hero */}
       <section className="section-padding py-12 md:py-20 bg-ivory">
         <motion.div

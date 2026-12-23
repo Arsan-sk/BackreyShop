@@ -56,6 +56,13 @@ export default function ClassPreview() {
               <span className="font-display text-xl md:text-[clamp(1.75rem,3.6vw,3.25rem)]">{item.title}</span>
               <span className="hidden text-xs text-ivory/60 md:block">{item.level} · {item.format}</span>
               <ArrowRight className={`justify-self-end transition-transform duration-300 ${active === index ? 'translate-x-1 text-butter' : ''}`} size={18} />
+              <AnimatePresence initial={false}>
+                {!canHover && active === index && (
+                  <motion.div className="col-span-3 mt-1 overflow-hidden pb-5" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                    <FallbackImage src={item.image} alt={item.title} loading="lazy" className="aspect-[16/10] w-full rounded-[16px] object-cover" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ))}
         </div>

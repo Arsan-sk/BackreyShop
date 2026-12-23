@@ -18,7 +18,7 @@ export default function ReviewSection() {
     return (
       <section data-nav-theme="light" className="overflow-hidden bg-cream py-16">
         <div className="px-4"><p className="label mb-3">WHAT PEOPLE SAY</p><h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">Made with love, remembered with joy.</h2></div>
-        <div className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4" onScroll={(event) => setCurrent(Math.round(event.currentTarget.scrollLeft / (event.currentTarget.clientWidth * 0.82)))}>
+        <div role="region" aria-label="Customer reviews" className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-4 pb-4 [touch-action:pan-y]" onScroll={(event) => setCurrent(Math.round(event.currentTarget.scrollLeft / (event.currentTarget.clientWidth * 0.82)))}>
           {enabled.map((review, index) => (
             <article key={review.id} className="flex w-[82vw] flex-none snap-center flex-col rounded-[24px] bg-ivory p-5">
               <Quote className="mb-4 text-caramel/35" size={28} />

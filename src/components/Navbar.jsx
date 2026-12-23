@@ -76,7 +76,7 @@ export default function Navbar() {
             <a href={getWhatsAppUrl(whatsappMessages.general)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-cocoa px-5 text-sm text-ivory">Enquire</a>
           </div>
         </nav>
-        <div className="flex h-16 items-center justify-between px-4 lg:hidden" style={{ background: dark ? 'transparent' : 'rgba(247,242,234,.90)', backdropFilter: dark ? undefined : 'blur(20px)' }}>
+        <div className="flex h-[calc(4rem+env(safe-area-inset-top))] items-center justify-between px-4 pt-[env(safe-area-inset-top)] lg:hidden" style={{ background: dark ? 'transparent' : 'rgba(247,242,234,.90)', backdropFilter: dark ? undefined : 'blur(20px)' }}>
           <TransitionLink to="/" className="font-display text-lg" style={{ color: dark ? '#F7F2EA' : '#2A211C' }}>{business.name}</TransitionLink>
           <button ref={triggerRef} onClick={() => setOpen(true)} aria-expanded={open} aria-label="Open menu" className="grid h-11 w-11 place-items-center rounded-full" style={{ background: dark ? 'rgba(42,33,28,.55)' : 'rgba(247,242,234,.95)', color: dark ? '#F7F2EA' : '#2A211C' }}><Menu size={20} /></button>
         </div>
@@ -101,7 +101,7 @@ export default function Navbar() {
             >
               <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-ivory/30 md:hidden" />
               <button onClick={() => setOpen(false)} className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-ivory/15" aria-label="Close menu"><X size={20} /></button>
-              <nav className="flex h-full flex-col justify-between px-6 pb-6 pt-16 md:px-[8vw] md:pb-10">
+              <nav className="flex h-full flex-col justify-between px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-16 md:px-[8vw] md:pb-10">
                 <div className="flex flex-col">
                   {links.map(([label, to], i) => (
                     <motion.div key={to} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.05 }}>

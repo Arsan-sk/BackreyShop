@@ -68,20 +68,24 @@ export default function FeaturedCreations() {
           <p className="label mb-3">OUR CREATIONS</p>
           <h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">A little difficult to resist.</h2>
         </div>
-        <div className="mt-7 grid grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-6">
+        <div className="mt-8 grid grid-cols-1 gap-5 px-4 sm:px-6">
           {featured.map((product, index) => (
-            <article key={product.id} className={`overflow-hidden rounded-[20px] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
-              <div className="aspect-[4/4.4] overflow-hidden">
+            <motion.article key={product.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }} className={`overflow-hidden rounded-[24px] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
+              <div className="aspect-[16/10] overflow-hidden">
                 <CreationImage src={product.imageUrl || product.images[0]} alt={product.name} className="h-full w-full object-cover" />
               </div>
-              <div className="p-3 sm:p-4">
-                <span className="font-display text-xl leading-none text-caramel italic">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="mt-1 font-display text-lg leading-tight sm:text-xl">{product.name}</h3>
-                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-warm-brown/60 sm:text-xs">{product.description}</p>
-                <p className="mt-2 text-[10px] text-warm-brown/55 sm:text-xs">{product.priceLabel}</p>
-                <a href={getWhatsAppUrl(whatsappMessages.product(product.name))} target="_blank" rel="noreferrer" className="mt-3 flex min-h-10 items-center justify-center rounded-full bg-cocoa px-2 text-[10px] text-ivory sm:text-xs">Order on WhatsApp</a>
+              <div className="p-5 sm:p-6">
+                <div className="flex items-start gap-4">
+                  <span className="pt-1 font-display text-2xl leading-none text-caramel italic">{String(index + 1).padStart(2, '0')}</span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-[1.55rem] leading-tight">{product.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-warm-brown/65">{product.description}</p>
+                    <p className="mt-3 text-xs text-warm-brown/55">{product.priceLabel}</p>
+                  </div>
+                </div>
+                <a href={getWhatsAppUrl(whatsappMessages.product(product.name))} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-cocoa px-4 text-sm text-ivory">Order on WhatsApp</a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
         <div className="mt-6 px-4"><TransitionLink to="/creations" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-cocoa/20 text-sm">See all creations <ArrowRight size={15} /></TransitionLink></div>

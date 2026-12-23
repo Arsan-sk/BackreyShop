@@ -9,7 +9,7 @@ export default function CategoryShowcase() {
   const [active, setActive] = useState(1)
 
   return (
-    <section className="section-padding bg-cream py-[18svh] md:py-section" id="categories" data-nav-theme="light">
+    <section className="section-padding bg-cream py-16 md:py-section" id="categories" data-nav-theme="light">
       <div className="mx-auto max-w-7xl">
         <p className="label mb-3">WHAT WE MAKE</p>
         <h2 className="font-display max-w-3xl text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.95] text-cocoa">
@@ -44,15 +44,15 @@ export default function CategoryShowcase() {
           ))}
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 lg:hidden">
+        <div className="mt-8 grid grid-cols-1 gap-4 lg:hidden">
           {enabled.map((category, index) => (
-            <Link key={category.id} to={`/creations?category=${category.id}`} className={`group relative aspect-[4/4.6] overflow-hidden rounded-[18px] text-left ${enabled.length % 2 && index === enabled.length - 1 ? 'col-span-2 aspect-[2/1]' : ''}`}>
-              <FallbackImage src={category.image} alt={category.alt || category.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Link key={category.id} to={`/creations?category=${category.id}`} className="relative block min-h-[190px] aspect-[16/8] overflow-hidden rounded-[20px] text-left active:scale-[0.99]">
+              <FallbackImage src={category.image} alt={category.alt || category.name} className="absolute inset-0 h-full w-full object-cover" />
               <span className="absolute inset-0 bg-gradient-to-t from-cocoa/80 via-cocoa/10 to-cocoa/10" />
-              <span className="absolute right-3 top-3 text-[10px] tracking-[.15em] text-ivory/80">0{index + 1}</span>
-              <span className="absolute bottom-4 left-4 right-3 text-ivory">
-                <span className="block font-display text-lg leading-tight">{category.name}</span>
-                <span className="mt-1 block text-[10px] leading-snug text-ivory/75">{category.phrase}</span>
+              <span className="absolute right-4 top-4 text-[10px] tracking-[.15em] text-ivory/80">0{index + 1}</span>
+              <span className="absolute bottom-5 left-5 right-4 text-ivory">
+                <span className="block font-display text-2xl leading-tight">{category.name}</span>
+                <span className="mt-1 block text-xs leading-snug text-ivory/80">{category.phrase}</span>
               </span>
             </Link>
           ))}

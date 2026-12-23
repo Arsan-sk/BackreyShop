@@ -44,7 +44,7 @@ const ProductCard = forwardRef(function ProductCard({ product, index }, forwarde
         <div>
           <p className="label text-[10px] mb-1">{product.category.toUpperCase()}</p>
           <h3 className="font-display text-base md:text-lg font-medium text-cocoa mb-1">{product.name}</h3>
-          <p className="text-warm-brown/50 text-xs md:text-sm leading-relaxed line-clamp-2">{product.description}</p>
+          <p className="text-warm-brown/60 text-sm leading-relaxed line-clamp-3">{product.description}</p>
 
           {product.customizable && (
             <span className="inline-block text-[10px] tracking-wider uppercase text-caramel bg-caramel/5 px-2 py-0.5 rounded mt-2 font-medium">
@@ -61,7 +61,7 @@ const ProductCard = forwardRef(function ProductCard({ product, index }, forwarde
             href={getWhatsAppUrl(whatsappMessages.product(product.name))}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-caramel hover:text-cocoa transition-colors"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-cream/70 px-4 text-sm font-medium text-caramel transition-colors hover:text-cocoa md:min-h-0 md:rounded-none md:bg-transparent md:px-0 md:text-xs"
           >
             <MessageCircle size={12} />
             Enquire
@@ -95,7 +95,7 @@ export default function Creations() {
   }
 
   return (
-    <motion.main data-nav-theme="light" className="pt-20 md:pt-24" initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+    <motion.main data-nav-theme="light" className="pt-[calc(5rem+env(safe-area-inset-top))] md:pt-24" initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
       {/* Page Header */}
       <section className="section-padding py-12 md:py-20 bg-ivory">
         <motion.div
@@ -119,7 +119,7 @@ export default function Creations() {
       <section className="section-padding py-10 md:py-16 bg-ivory">
         <div className="max-w-7xl mx-auto">
           {/* Category Filter */}
-          <div className="category-filter sticky top-16 z-30 mb-8 rounded-full bg-ivory/90 py-2 backdrop-blur md:top-20 md:mb-12">
+          <div className="category-filter sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 mb-8 bg-ivory/90 py-2 backdrop-blur md:top-20 md:mb-12">
             <button
               onClick={() => setCategory('all')}
               className={`flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${

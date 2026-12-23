@@ -34,6 +34,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scrollbar-gutter: stable;
 }
 
@@ -75,6 +76,12 @@ button {
   background: none;
 }
 
+a,
+button {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
 /* ── Typography Utility ── */
 .font-display {
   font-family: var(--font-display);
@@ -99,22 +106,11 @@ button {
   color: var(--color-ivory);
 }
 
-.btn-primary:hover {
-  background-color: var(--color-warm-brown);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 30px rgba(42, 33, 28, 0.15);
-}
-
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-medium text-sm transition-all duration-300;
   border: 1.5px solid var(--color-cocoa);
   color: var(--color-cocoa);
   background: transparent;
-}
-
-.btn-secondary:hover {
-  background-color: var(--color-cocoa);
-  color: var(--color-ivory);
 }
 
 .btn-whatsapp {
@@ -123,20 +119,33 @@ button {
   color: #fff;
 }
 
-.btn-whatsapp:hover {
-  background-color: #1da851;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.2);
-}
-
 /* ── Card Hover ── */
 .card-hover {
   @apply transition-all duration-500;
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(42, 33, 28, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--color-warm-brown);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(42, 33, 28, 0.15);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-cocoa);
+    color: var(--color-ivory);
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #1da851;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.2);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(42, 33, 28, 0.08);
+  }
 }
 
 /* ── Scroll Indicator ── */
@@ -232,8 +241,29 @@ button {
 
 @media (max-width: 640px) {
   .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .product-grid .aspect-product {
+    aspect-ratio: 16 / 10;
+  }
+
+  .py-section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .py-section-sm {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .category-filter {
+    flex-wrap: wrap;
+    overflow: visible;
+    border-radius: 1rem;
+    gap: 0.5rem;
   }
 }
 
