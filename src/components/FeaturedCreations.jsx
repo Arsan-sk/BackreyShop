@@ -68,22 +68,23 @@ export default function FeaturedCreations() {
           <p className="label mb-3">OUR CREATIONS</p>
           <h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">A little difficult to resist.</h2>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-5 px-4 sm:px-6">
+        <p className="mt-5 px-4 text-xs tracking-wide text-warm-brown/55">Scroll through the stack</p>
+        <div className="mt-5 space-y-6 px-4 pb-[15svh] sm:px-6">
           {featured.map((product, index) => (
-            <motion.article key={product.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }} className={`overflow-hidden rounded-[24px] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
-              <div className="aspect-[16/10] overflow-hidden">
+            <motion.article key={product.id} style={{ top: '15svh', zIndex: index + 1 }} className={`sticky flex h-[70svh] min-h-[420px] flex-col overflow-hidden rounded-[24px] shadow-[0_18px_50px_rgba(42,33,28,.12)] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
+              <div className="h-[38%] min-h-[170px] shrink-0 overflow-hidden">
                 <CreationImage src={product.imageUrl || product.images[0]} alt={product.name} className="h-full w-full object-cover" />
               </div>
-              <div className="p-5 sm:p-6">
+              <div className="flex min-h-0 flex-1 flex-col p-5 sm:p-6">
                 <div className="flex items-start gap-4">
                   <span className="pt-1 font-display text-2xl leading-none text-caramel italic">{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[1.55rem] leading-tight">{product.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-warm-brown/65">{product.description}</p>
+                    <h3 className="font-display text-[clamp(1.35rem,6vw,1.75rem)] leading-tight">{product.name}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-warm-brown/65">{product.description}</p>
                     <p className="mt-3 text-xs text-warm-brown/55">{product.priceLabel}</p>
                   </div>
                 </div>
-                <a href={getWhatsAppUrl(whatsappMessages.product(product.name))} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-cocoa px-4 text-sm text-ivory">Order on WhatsApp</a>
+                <a href={getWhatsAppUrl(whatsappMessages.product(product.name))} target="_blank" rel="noreferrer" className="mt-auto flex min-h-12 items-center justify-center rounded-full bg-cocoa px-4 text-sm text-ivory">Order on WhatsApp</a>
               </div>
             </motion.article>
           ))}
