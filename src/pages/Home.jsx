@@ -1,4 +1,4 @@
-import HeroStory from '../components/HeroStory'
+import HeroChapters from '../components/home/HeroChapters'
 import FeaturedCreations from '../components/FeaturedCreations'
 import CategoryShowcase from '../components/CategoryShowcase'
 import BakerStory from '../components/BakerStory'
@@ -10,7 +10,7 @@ import FAQ from '../components/FAQ'
 export default function Home() {
   return (
     <main>
-      <HeroStory />
+      <HeroChapters />
       <FeaturedCreations />
       <CategoryShowcase />
       <BakerStory />

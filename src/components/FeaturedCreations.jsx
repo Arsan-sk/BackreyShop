@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MessageCircle } from 'lucide-react'
@@ -11,20 +10,22 @@ function ProductCard({ product, index }) {
   const imageSrc = product.images && product.images.length > 0 ? product.images[0] : null
 
   return (
-    <motion.div
+    <motion.article
       ref={ref}
-      className="group card-hover rounded-2xl overflow-hidden bg-white flex flex-col"
+      className="group sticky top-[72px] mb-8 h-[82svh] md:top-[calc(72px+var(--card-index)*14px)] md:h-[78svh] overflow-hidden rounded-[28px] bg-white md:grid md:grid-cols-12"
+      style={{ '--card-index': index }}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* Image */}
-      <div className="aspect-product overflow-hidden bg-cream relative">
+      <div className={`aspect-[4/5] overflow-hidden bg-cream relative md:aspect-auto md:h-full ${index % 2 ? 'md:col-start-6 md:col-span-7' : 'md:col-span-7'}`}>
         {imageSrc ? (
           <img
             src={imageSrc}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            style={{ objectPosition: `${(product.focal?.x ?? 50)}% ${(product.focal?.y ?? 55)}%` }}
             loading="lazy"
           />
         ) : (
@@ -35,10 +36,11 @@ function ProductCard({ product, index }) {
       </div>
 
       {/* Info */}
-      <div className="p-4 md:p-5 flex flex-col flex-grow justify-between">
+      <div className={`p-5 md:p-10 flex flex-col justify-center ${index % 2 ? 'md:col-start-1 md:col-end-6 md:row-start-1' : 'md:col-span-5'}`}>
         <div>
+          <span className="font-display block text-[4.5rem] leading-none text-caramel/90 italic">{String(index + 1).padStart(2, '0')}</span>
           <p className="label text-[10px] mb-1">{product.category.toUpperCase()}</p>
-          <h3 className="font-display text-lg md:text-xl font-medium text-cocoa mb-1">{product.name}</h3>
+          <h3 className="font-display text-2xl md:text-[clamp(2rem,3.6vw,3.5rem)] leading-tight font-medium text-cocoa mb-3">{product.name}</h3>
           <p className="text-warm-brown/60 text-sm leading-relaxed line-clamp-2">{product.description}</p>
         </div>
 
@@ -57,7 +59,7 @@ function ProductCard({ product, index }) {
           </a>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
 
@@ -84,7 +86,7 @@ export default function FeaturedCreations() {
         </motion.div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
+        <div>
           {featured.map((product, i) => (
             <ProductCard key={product.id} product={product} index={i} />
           ))}

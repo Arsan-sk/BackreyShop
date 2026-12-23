@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import Lenis from 'lenis'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import MobileActionBar from './components/MobileActionBar'
@@ -19,13 +20,23 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const location = useLocation()
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+    const lenis = new Lenis({ autoRaf: true, smoothWheel: true })
+    window.scrollTo = window.scrollTo
+    return () => lenis.destroy()
+  }, [])
+
   return (
     <div className="min-h-screen bg-ivory">
       <ScrollToTop />
       <Navbar />
 
       <AnimatePresence mode="wait">
-        <Routes>
+        <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/creations" element={<Creations />} />
           <Route path="/classes" element={<Classes />} />

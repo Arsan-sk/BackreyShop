@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Instagram, MessageCircle, Phone, MapPin, ArrowUpRight } from 'lucide-react'
+import { Instagram, MessageCircle, Phone, MapPin, ArrowUpRight, Heart } from 'lucide-react'
 import { business, orderChannels, getWhatsAppUrl, whatsappMessages } from '../data/siteData'
 
 export default function Footer() {
@@ -96,7 +96,7 @@ export default function Footer() {
           {/* Bottom */}
           <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-xs text-ivory/30">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
-            <p className="text-xs text-ivory/30">Handcrafted with ❤️</p>
+            <p className="inline-flex items-center gap-2 text-xs text-ivory/30">Handcrafted with <Heart size={14} className="text-caramel" fill="currentColor" /></p>
           </div>
         </div>
       </div>

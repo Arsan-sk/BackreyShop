@@ -12,11 +12,18 @@ export const business = {
   phone: '+91 00000 00000',       // placeholder
   whatsapp: '+910000000000',       // placeholder
   instagram: 'https://instagram.com/', // placeholder
-  heroVideo: '/video/video.mp4',
   heroPoster: '/images/hero/poster.jpg',
   deliveryInfo: 'Delivery available in selected areas around Bhiwandi. Contact us for details.',
   businessHours: 'By appointment / pre-order',
 }
+
+export const heroChapters = [
+  { id: 'landing', still: '/images/hero/src/ch0-landing', focal: { x: 50, y: 62 }, mobileFocal: { x: 48, y: 62 }, textPos: 'top-left', scrim: 'top', alt: 'A finished cake with piped cream borders and fresh berries on a cake stand' },
+  { id: 'ingredients', still: '/images/hero/src/ch1-ingredients', focal: { x: 42, y: 55 }, mobileFocal: { x: 38, y: 55 }, textPos: 'bottom-left', scrim: 'bottom', label: 'IT STARTS HERE', headline: 'Good things start with good ingredients.', supporting: 'Fresh ingredients, careful preparation, and a little patience.', inset: '/images/hero/src/detail-whisk', alt: 'Eggs, butter, flour and berries prepared for baking' },
+  { id: 'craft', still: '/images/hero/src/ch2-craft', focal: { x: 52, y: 60 }, mobileFocal: { x: 50, y: 60 }, textPos: 'bottom-left', scrim: 'bottom', label: 'THE CRAFT', headline: "Then comes the part you can't rush.", supporting: 'Every layer is baked, cooled and prepared with care.', inset: '/images/hero/src/detail-oven', alt: 'A golden sponge cake cooling after baking' },
+  { id: 'hand', still: '/images/hero/src/ch3-hand', focal: { x: 70, y: 35 }, mobileFocal: { x: 70, y: 35 }, textPos: 'bottom-left', scrim: 'bottom', label: 'MADE BY HAND', headline: 'The little details become the big memories.', inset: '/images/hero/src/detail-frosting', alt: 'A hand finishing a cake with piped cream' },
+  { id: 'celebrate', still: '/images/hero/src/ch4-celebrate', focal: { x: 52, y: 62 }, mobileFocal: { x: 50, y: 62 }, textPos: 'top-left', scrim: 'top', label: 'MADE FOR YOU', headline: "And suddenly, there's something worth celebrating.", cta: 'Explore the creations', alt: 'The finished cake on a stand in a sunlit home kitchen' },
+]
 
 // ── Ordering Channels ──
 export const orderChannels = [

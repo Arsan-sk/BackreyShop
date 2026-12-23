@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
 import { faqs } from '../data/siteData'
 
 function FAQItem({ faq, index, isOpen, toggle }) {
@@ -10,19 +9,23 @@ function FAQItem({ faq, index, isOpen, toggle }) {
         onClick={toggle}
         className="w-full flex items-center justify-between py-5 text-left group"
         aria-expanded={isOpen}
+        aria-controls={`faq-answer-${index}`}
       >
-        <span className="text-base md:text-lg font-medium text-cocoa group-hover:text-caramel transition-colors duration-300 pr-4">
+        <span className="flex items-baseline gap-4 text-base md:text-lg font-medium text-cocoa group-hover:text-caramel transition-colors duration-300 pr-4">
+          <span className="text-xs text-caramel">0{index + 1}</span>
           {faq.question}
         </span>
-        <ChevronDown
-          size={18}
-          className={`text-warm-brown/40 flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-        />
+        <span className="relative h-4 w-4 flex-shrink-0">
+          <span className="absolute left-0 top-[7px] h-px w-4 bg-warm-brown" />
+          <span className={`absolute left-[7px] top-0 h-4 w-px bg-warm-brown transition-transform duration-300 ${isOpen ? 'scale-y-0' : ''}`} />
+        </span>
       </button>
-      <div className={`faq-answer ${isOpen ? 'open' : ''}`}>
-        <p className="text-warm-brown/60 text-sm md:text-base leading-relaxed pb-2">
+      <div id={`faq-answer-${index}`} className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="overflow-hidden">
+        <p className={`text-warm-brown/60 text-sm md:text-base leading-relaxed pb-5 transition-opacity duration-300 ${isOpen ? 'opacity-100 delay-100' : 'opacity-0'}`}>
           {faq.answer}
         </p>
+        </div>
       </div>
     </div>
   )

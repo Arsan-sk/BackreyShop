@@ -9,7 +9,7 @@ export default function FinalCTA() {
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section className="relative py-section overflow-hidden" id="final-cta">
+    <section className="relative py-section overflow-hidden" id="final-cta" data-final-cta>
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-cream via-ivory to-butter/20" />
 
