@@ -16,16 +16,20 @@ export default function FinalCTA() {
 
   if (isMobile) {
     return (
-      <section data-final-cta data-nav-theme="dark" className="relative h-[100svh] min-h-[660px] overflow-hidden bg-cocoa">
-        <StoryPicture slot="cta-final" alt="A celebration cake on a table" focalDesktop={{ x: 50, y: 55 }} focalMobile={{ x: 50, y: 55 }} loading="lazy" />
-        <ImageScrim variant="bottom" />
-        <CelebrationGlow />
-        <div className="absolute bottom-[calc(16px+env(safe-area-inset-bottom))] left-4 right-4 z-10 rounded-[24px] border border-ivory/12 bg-cocoa/55 p-5 text-ivory backdrop-blur-[14px]">
-          <h2 className="font-display text-[clamp(2.75rem,12vw,4.25rem)] leading-[0.92]">So… what are we <em className="text-butter">celebrating?</em></h2>
-          <p className="mt-4 text-base text-ivory/92">Tell us what you are imagining, and let us make it memorable.</p>
-          <div className="mt-6 grid gap-2">
-            <a href={getWhatsAppUrl(whatsappMessages.custom)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-ivory text-sm text-cocoa"><MessageCircle size={16} /> Order on WhatsApp</a>
-            <TransitionLink to="/creations" className="flex min-h-12 items-center justify-center rounded-full border border-ivory/50 text-sm">Explore creations <ArrowRight className="ml-2" size={15} /></TransitionLink>
+      <section data-final-cta data-nav-theme="dark" className="relative min-h-[100svh] overflow-hidden bg-cocoa">
+        <div className="absolute inset-0">
+          <StoryPicture slot="cta-final" alt="A celebration cake on a table" focalDesktop={{ x: 50, y: 55 }} focalMobile={{ x: 50, y: 55 }} loading="lazy" className="absolute inset-0 block h-full w-full" />
+          <ImageScrim variant="full" />
+          <CelebrationGlow />
+        </div>
+        <div className="absolute inset-0 z-10 flex items-center justify-center px-4 py-5">
+          <div className="w-full max-w-xl rounded-[24px] border border-ivory/12 bg-cocoa/55 p-5 text-ivory backdrop-blur-[14px] sm:p-7">
+            <h2 className="font-display text-[clamp(2.75rem,12vw,4.25rem)] leading-[0.92]">So… what are we <em className="text-butter">celebrating?</em></h2>
+            <p className="mt-4 text-base text-ivory/92">Tell us what you are imagining, and let us make it memorable.</p>
+            <div className="mt-6 grid gap-2">
+              <a href={getWhatsAppUrl(whatsappMessages.custom)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-ivory text-sm text-cocoa"><MessageCircle size={16} /> Order on WhatsApp</a>
+              <TransitionLink to="/creations" className="flex min-h-12 items-center justify-center rounded-full border border-ivory/50 text-sm">Explore creations <ArrowRight className="ml-2" size={15} /></TransitionLink>
+            </div>
           </div>
         </div>
       </section>

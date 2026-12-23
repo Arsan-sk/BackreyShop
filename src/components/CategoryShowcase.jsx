@@ -15,8 +15,14 @@ export default function CategoryShowcase() {
   return (
     <section className="section-padding bg-cream py-16 md:py-section" id="categories" data-nav-theme="light">
       <div className="mx-auto max-w-7xl">
-        <p className="label mb-3">WHAT WE MAKE</p>
-        <h2 className="font-display max-w-3xl text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.95] text-cocoa">
+        <div className="flex items-center justify-between lg:block">
+          <p className="label lg:mb-3">WHAT WE MAKE</p>
+          <div className="flex gap-2 lg:hidden">
+            <button type="button" aria-label="Previous category" onClick={() => changeActive(-1)} className="grid h-11 w-11 place-items-center rounded-full border border-cocoa/15 text-cocoa active:scale-95"><ArrowLeft size={18} /></button>
+            <button type="button" aria-label="Next category" onClick={() => changeActive(1)} className="grid h-11 w-11 place-items-center rounded-full bg-cocoa text-ivory active:scale-95"><ArrowRight size={18} /></button>
+          </div>
+        </div>
+        <h2 className="mt-4 font-display max-w-3xl text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.95] text-cocoa lg:mt-0">
           Something for every celebration.
         </h2>
 
@@ -74,8 +80,6 @@ export default function CategoryShowcase() {
                 </div>
               </motion.div>
             </AnimatePresence>
-            <button type="button" aria-label="Previous category" onClick={() => changeActive(-1)} className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-ivory/35 bg-cocoa/35 text-ivory backdrop-blur-sm active:scale-95 sm:left-5"><ArrowLeft size={18} /></button>
-            <button type="button" aria-label="Next category" onClick={() => changeActive(1)} className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-ivory/35 bg-cocoa/35 text-ivory backdrop-blur-sm active:scale-95 sm:right-5"><ArrowRight size={18} /></button>
           </div>
           <div className="mt-4 flex items-center justify-center gap-2" aria-label="Choose a cake category">
             {enabled.map((category, index) => (

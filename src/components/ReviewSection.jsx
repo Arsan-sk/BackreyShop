@@ -49,7 +49,16 @@ export default function ReviewSection() {
   if (isMobile) {
     return (
       <section data-nav-theme="light" className="bg-cream py-16">
-        <div className="px-5"><p className="label mb-3">WHAT PEOPLE SAY</p><h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">Made with love, remembered with joy.</h2></div>
+        <div className="px-5">
+          <div className="flex items-center justify-between gap-4">
+            <p className="label">WHAT PEOPLE SAY</p>
+            <div className="flex shrink-0 gap-2">
+              <button type="button" aria-label="Previous review" onClick={() => goTo(current - 1)} className="grid h-11 w-11 place-items-center rounded-full border border-warm-brown/15 text-cocoa active:scale-95"><ArrowLeft size={17} /></button>
+              <button type="button" aria-label="Next review" onClick={() => goTo(current + 1)} className="grid h-11 w-11 place-items-center rounded-full bg-cocoa text-ivory active:scale-95"><ArrowRight size={17} /></button>
+            </div>
+          </div>
+          <h2 className="mt-4 font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">Made with love, remembered with joy.</h2>
+        </div>
         <div
           ref={trackRef}
           role="region"
@@ -81,14 +90,8 @@ export default function ReviewSection() {
             </article>
           ))}
         </div>
-        <div className="mt-5 flex items-center justify-between px-5">
-          <span className="text-xs text-warm-brown/55">0{current + 1} / 0{enabled.length}{!reduced && <span className="ml-2">· changes automatically</span>}</span>
-          <div className="flex gap-2">
-            <button type="button" aria-label="Previous review" onClick={() => goTo(current - 1)} className="grid h-11 w-11 place-items-center rounded-full border border-warm-brown/15 text-cocoa active:scale-95"><ArrowLeft size={17} /></button>
-            <button type="button" aria-label="Next review" onClick={() => goTo(current + 1)} className="grid h-11 w-11 place-items-center rounded-full bg-cocoa text-ivory active:scale-95"><ArrowRight size={17} /></button>
-          </div>
-        </div>
-        <div className="mt-4 flex justify-center gap-2">{enabled.map((review, index) => <button key={review.id} type="button" aria-label={`Show review ${index + 1}`} aria-current={index === current ? 'true' : undefined} onClick={() => goTo(index)} className={`h-2 rounded-full transition-[width,background-color] duration-200 ${index === current ? 'w-7 bg-caramel' : 'w-2 bg-warm-brown/20'}`} />)}</div>
+        <div className="mt-4 text-center text-xs text-warm-brown/55">0{current + 1} / 0{enabled.length}{!reduced && <span className="ml-2">· changes automatically</span>}</div>
+        <div className="mt-3 flex justify-center gap-2">{enabled.map((review, index) => <button key={review.id} type="button" aria-label={`Show review ${index + 1}`} aria-current={index === current ? 'true' : undefined} onClick={() => goTo(index)} className={`h-2 rounded-full transition-[width,background-color] duration-200 ${index === current ? 'w-7 bg-caramel' : 'w-2 bg-warm-brown/20'}`} />)}</div>
       </section>
     )
   }

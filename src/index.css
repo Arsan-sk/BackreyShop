@@ -278,6 +278,15 @@ button {
   display: none;
 }
 
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* ── Image Aspect Ratios ── */
 .aspect-product {
   aspect-ratio: 4/5;
