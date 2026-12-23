@@ -1,106 +1,55 @@
 import { useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
-import { reviews } from '../data/siteData'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { Star, Quote } from 'lucide-react'
+import { reviews, products, classes as classesData } from '../data/siteData'
+import useBreakpoint from '../lib/useBreakpoint'
 
 export default function ReviewSection() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
+  const sectionRef = useRef(null)
   const [current, setCurrent] = useState(0)
-  const enabledReviews = reviews.filter(r => r.enabled)
+  const reduced = useReducedMotion()
+  const { isMobile } = useBreakpoint()
+  const enabled = reviews.filter((review) => review.enabled)
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
+  const x = useTransform(scrollYProgress, [0, 1], ['0vw', `-${Math.max(enabled.length - 1, 0) * 100}vw`])
 
-  if (enabledReviews.length === 0) return null
-
-  const next = () => setCurrent((c) => (c + 1) % enabledReviews.length)
-  const prev = () => setCurrent((c) => (c - 1 + enabledReviews.length) % enabledReviews.length)
+  if (!enabled.length) return null
+  if (isMobile) {
+    return (
+      <section data-nav-theme="light" className="overflow-hidden bg-cream py-16">
+        <div className="px-4"><p className="label mb-3">WHAT PEOPLE SAY</p><h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">Made with love, remembered with joy.</h2></div>
+        <div className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4" onScroll={(event) => setCurrent(Math.round(event.currentTarget.scrollLeft / (event.currentTarget.clientWidth * 0.82)))}>
+          {enabled.map((review, index) => (
+            <article key={review.id} className="flex w-[82vw] flex-none snap-center flex-col rounded-[24px] bg-ivory p-5">
+              <Quote className="mb-4 text-caramel/25" size={36} />
+              <blockquote className="font-display text-xl italic leading-snug">“{review.quote}”</blockquote>
+              {review.rating && <div className="mt-5 flex gap-1">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} size={14} className="fill-caramel text-caramel" />)}</div>}
+              <p className="mt-4 text-sm font-medium">{review.customerName}</p><p className="text-xs text-warm-brown/50">{review.occasion}</p>
+              {review.source === 'Sample' && <span className="mt-3 w-fit rounded-full border border-caramel/30 px-2 py-1 text-[9px] uppercase tracking-wider text-caramel">Sample review</span>}
+            </article>
+          ))}
+        </div>
+        <div className="mt-3 flex justify-center gap-2">{enabled.map((review, index) => <span key={review.id} className={`h-1 rounded-full ${index === current ? 'w-6 bg-caramel' : 'w-2 bg-warm-brown/20'}`} />)}</div>
+      </section>
+    )
+  }
 
   return (
-    <section className="section-padding py-section bg-cream/40" id="reviews">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <motion.div
-          ref={ref}
-          className="text-center mb-14 md:mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="label mb-3">WHAT PEOPLE SAY</p>
-          <h2 className="font-display text-section text-cocoa">
-            Made with love,<br className="hidden md:block" /> remembered with joy.
-          </h2>
-        </motion.div>
-
-        {/* Review Carousel */}
-        <motion.div
-          className="relative"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          <div className="text-center min-h-[240px] flex flex-col items-center justify-center">
-            <Quote className="text-caramel/20 mb-6" size={48} />
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center"
-              >
-                <blockquote className="font-display text-xl md:text-2xl lg:text-3xl text-cocoa leading-snug max-w-2xl italic">
-                  "{enabledReviews[current].quote}"
-                </blockquote>
-
-                <div className="mt-8">
-                  {/* Stars */}
-                  <div className="flex items-center justify-center gap-1 mb-3">
-                    {Array.from({ length: enabledReviews[current].rating }).map((_, i) => (
-                      <Star key={i} size={14} className="fill-caramel text-caramel" />
-                    ))}
-                  </div>
-                  <p className="text-sm font-medium text-cocoa">{enabledReviews[current].customerName}</p>
-                  <p className="text-xs text-warm-brown/50 mt-0.5">{enabledReviews[current].occasion}</p>
-                  <p className="text-[10px] text-warm-brown/30 mt-1 uppercase tracking-wider">{enabledReviews[current].source}</p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Navigation */}
-          {enabledReviews.length > 1 && (
-            <div className="flex items-center justify-center gap-6 mt-10">
-              <button
-                onClick={prev}
-                className="p-2 rounded-full border border-warm-brown/15 text-warm-brown/40 hover:text-cocoa hover:border-cocoa transition-all duration-300"
-                aria-label="Previous review"
-              >
-                <ChevronLeft size={20} />
-              </button>
-
-              {/* Dots */}
-              <div className="flex gap-2">
-                {enabledReviews.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrent(i)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${i === current ? 'bg-caramel w-6' : 'bg-warm-brown/15'}`}
-                    aria-label={`Go to review ${i + 1}`}
-                  />
-                ))}
+    <section ref={sectionRef} data-nav-theme="light" className="h-[400vh] bg-cream">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <motion.div className="flex h-full" style={{ x: reduced ? 0 : x }}>
+          {enabled.map((review, index) => (
+            <article key={review.id} className="grid h-full w-[100vw] flex-none grid-cols-12 items-center gap-10 px-16">
+              <div className="col-span-5 h-[72svh] overflow-hidden rounded-[24px] bg-cocoa/10"><img src={(products[index]?.images?.[0]) || classesData[index]?.image || '/images/baker/portrait.jpg'} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
+              <div className="relative col-span-7">
+                <Quote className="absolute -top-20 left-0 text-caramel/8" size={180} />
+                <blockquote className="relative font-display text-[clamp(1.75rem,3.2vw,3.25rem)] italic leading-snug">“{review.quote}”</blockquote>
+                {review.rating && <div className="mt-8 flex gap-1">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} size={16} className="fill-caramel text-caramel" />)}</div>}
+                <p className="mt-4 text-sm font-medium">{review.customerName}</p><p className="text-xs text-warm-brown/50">{review.occasion}</p>
+                {review.source === 'Sample' && <span className="mt-3 inline-block rounded-full border border-caramel/30 px-2 py-1 text-[9px] uppercase tracking-wider text-caramel">Sample review</span>}
               </div>
-
-              <button
-                onClick={next}
-                className="p-2 rounded-full border border-warm-brown/15 text-warm-brown/40 hover:text-cocoa hover:border-cocoa transition-all duration-300"
-                aria-label="Next review"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
-          )}
+            </article>
+          ))}
         </motion.div>
       </div>
     </section>

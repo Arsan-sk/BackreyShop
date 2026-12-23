@@ -89,7 +89,7 @@ export default function Creations() {
   }
 
   return (
-    <main className="pt-20 md:pt-24">
+    <motion.main data-nav-theme="light" className="pt-20 md:pt-24" initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
       {/* Page Header */}
       <section className="section-padding py-12 md:py-20 bg-ivory">
         <motion.div
@@ -113,7 +113,7 @@ export default function Creations() {
       <section className="section-padding py-10 md:py-16 bg-ivory">
         <div className="max-w-7xl mx-auto">
           {/* Category Filter */}
-          <div className="category-filter mb-8 md:mb-12">
+          <div className="category-filter sticky top-16 z-30 mb-8 rounded-full bg-ivory/90 py-2 backdrop-blur md:top-20 md:mb-12">
             <button
               onClick={() => setCategory('all')}
               className={`flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
@@ -160,6 +160,6 @@ export default function Creations() {
           )}
         </div>
       </section>
-    </main>
+    </motion.main>
   )
 }

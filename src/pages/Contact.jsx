@@ -14,7 +14,7 @@ export default function Contact() {
   const enabledChannels = orderChannels.filter(c => c.enabled).sort((a, b) => a.priority - b.priority)
 
   return (
-    <main className="pt-20 md:pt-24">
+    <motion.main data-nav-theme="light" className="pt-20 md:pt-24" initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
       {/* Hero */}
       <section className="section-padding py-12 md:py-20 bg-ivory">
         <motion.div
@@ -43,7 +43,7 @@ export default function Contact() {
               href={getWhatsAppUrl(whatsappMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
-              className="md:col-span-2 p-8 md:p-10 rounded-2xl bg-[#25D366] text-white card-hover group"
+              className="md:col-span-2 p-8 md:p-10 rounded-2xl bg-cocoa text-ivory card-hover group"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -51,7 +51,7 @@ export default function Contact() {
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <MessageCircle size={32} className="mb-4 opacity-80" />
+                  <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white"><MessageCircle size={20} /></span>
                   <h3 className="font-display text-2xl md:text-3xl font-medium mb-2">Chat on WhatsApp</h3>
                   <p className="text-white/70 text-sm md:text-base max-w-md">
                     The quickest way to reach us. Ask about cakes, custom orders, classes, or anything else.
@@ -150,6 +150,6 @@ export default function Contact() {
           </motion.div>
         </div>
       </section>
-    </main>
+    </motion.main>
   )
 }

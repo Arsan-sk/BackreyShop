@@ -18,11 +18,12 @@ export const business = {
 }
 
 export const heroChapters = [
-  { id: 'landing', still: '/images/hero/src/ch0-landing', focal: { x: 50, y: 62 }, mobileFocal: { x: 48, y: 62 }, textPos: 'top-left', scrim: 'top', alt: 'A finished cake with piped cream borders and fresh berries on a cake stand' },
-  { id: 'ingredients', still: '/images/hero/src/ch1-ingredients', focal: { x: 42, y: 55 }, mobileFocal: { x: 38, y: 55 }, textPos: 'bottom-left', scrim: 'bottom', label: 'IT STARTS HERE', headline: 'Good things start with good ingredients.', supporting: 'Fresh ingredients, careful preparation, and a little patience.', inset: '/images/hero/src/detail-whisk', alt: 'Eggs, butter, flour and berries prepared for baking' },
-  { id: 'craft', still: '/images/hero/src/ch2-craft', focal: { x: 52, y: 60 }, mobileFocal: { x: 50, y: 60 }, textPos: 'bottom-left', scrim: 'bottom', label: 'THE CRAFT', headline: "Then comes the part you can't rush.", supporting: 'Every layer is baked, cooled and prepared with care.', inset: '/images/hero/src/detail-oven', alt: 'A golden sponge cake cooling after baking' },
-  { id: 'hand', still: '/images/hero/src/ch3-hand', focal: { x: 70, y: 35 }, mobileFocal: { x: 70, y: 35 }, textPos: 'bottom-left', scrim: 'bottom', label: 'MADE BY HAND', headline: 'The little details become the big memories.', inset: '/images/hero/src/detail-frosting', alt: 'A hand finishing a cake with piped cream' },
-  { id: 'celebrate', still: '/images/hero/src/ch4-celebrate', focal: { x: 52, y: 62 }, mobileFocal: { x: 50, y: 62 }, textPos: 'top-left', scrim: 'top', label: 'MADE FOR YOU', headline: "And suddenly, there's something worth celebrating.", cta: 'Explore the creations', alt: 'The finished cake on a stand in a sunlit home kitchen' },
+  { id: 'landing', slot: 'h0-landing', focalDesktop: { x: 50, y: 58 }, focalMobile: { x: 50, y: 58 }, textPos: 'top-left', scrim: 'top', alt: 'A cake topped with berries on a cake stand' },
+  { id: 'ingredients', slot: 'h1-ingredients', focalDesktop: { x: 50, y: 50 }, focalMobile: { x: 50, y: 50 }, textPos: 'bottom-left', scrim: 'bottom', label: '01 · INGREDIENTS', headline: 'It starts with good ingredients.', supporting: 'Fresh, simple, and chosen with care.', alt: 'Baking ingredients including eggs, flour and butter on a table' },
+  { id: 'mix', slot: 'h2-mix', focalDesktop: { x: 50, y: 50 }, focalMobile: { x: 50, y: 50 }, textPos: 'bottom-left', scrim: 'bottom', label: '02 · MIX', headline: 'Then the batter comes together.', supporting: 'Measured by hand, mixed with patience.', alt: 'Cake batter being whisked in a bowl' },
+  { id: 'bake', slot: 'h3-bake', focalDesktop: { x: 50, y: 52 }, focalMobile: { x: 50, y: 52 }, textPos: 'bottom-left', scrim: 'bottom', label: '03 · BAKE', headline: "The part you can't rush.", supporting: 'Every layer is baked, cooled and prepared properly.', alt: 'Cake baking in an oven' },
+  { id: 'decorate', slot: 'h4-decorate', focalDesktop: { x: 52, y: 48 }, focalMobile: { x: 52, y: 48 }, textPos: 'bottom-left', scrim: 'bottom', label: '04 · DECORATE', headline: 'Little details, made by hand.', supporting: 'Piped, finished and checked one by one.', alt: 'Hands finishing a cake with icing' },
+  { id: 'celebrate', slot: 'h5-celebrate', focalDesktop: { x: 50, y: 55 }, focalMobile: { x: 50, y: 55 }, textPos: 'bottom-left', scrim: 'bottom', label: '05 · CELEBRATE', headline: 'And now there is something to celebrate.', supporting: null, cta: 'Explore the creations', alt: 'A decorated celebration cake on a table' },
 ]
 
 // ── Ordering Channels ──
@@ -44,8 +45,8 @@ export const whatsappMessages = {
 
 // ── Categories ──
 export const categories = [
-  { id: 'custom', name: 'Custom Cakes', description: 'Designed just for your celebration', image: '/images/categories/custom.jpg', enabled: true, order: 1, phrase: 'Tell us your dream cake.' },
-  { id: 'birthday', name: 'Birthday Cakes', description: 'Made for the candles', image: '/images/categories/birthday.jpg', enabled: true, order: 2, phrase: 'Made for the candles.' },
+  { id: 'custom', name: 'Custom Cakes', description: 'Designed just for your celebration', image: '/images/categories/custom.jpg', focal: {x:50,y:55}, alt:'Custom celebration cake', enabled: true, order: 1, phrase: 'Tell us your dream cake.' },
+  { id: 'birthday', name: 'Birthday Cakes', description: 'Made for the candles', image: '/images/categories/birthday.jpg', focal: {x:50,y:55}, alt:'Birthday cake', enabled: true, order: 2, phrase: 'Made for the candles.' },
   { id: 'celebration', name: 'Celebration Cakes', description: 'For the moments worth remembering', image: '/images/categories/celebration.jpg', enabled: true, order: 3, phrase: 'For the moments worth remembering.' },
   { id: 'bento', name: 'Bento Cakes', description: 'Tiny, personal, unforgettable', image: '/images/categories/bento.jpg', enabled: true, order: 4, phrase: 'Tiny, personal, unforgettable.' },
   { id: 'cupcakes', name: 'Cupcakes', description: 'Small indulgences, big smiles', image: '/images/categories/cupcakes.jpg', enabled: true, order: 5, phrase: 'Small indulgences, big smiles.' },

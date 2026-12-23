@@ -1,49 +1,54 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { MessageCircle, ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { ArrowRight, MessageCircle } from 'lucide-react'
 import { getWhatsAppUrl, whatsappMessages } from '../data/siteData'
+import useBreakpoint from '../lib/useBreakpoint'
+import StoryPicture from './ui/StoryPicture'
+import ImageScrim from './ui/ImageScrim'
+import TransitionLink from './TransitionLink'
 
 export default function FinalCTA() {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const reduced = useReducedMotion()
+  const { isMobile } = useBreakpoint()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const clip = useTransform(scrollYProgress, [0, 0.6], ['circle(0vmax at 50% 55%)', 'circle(85vmax at 50% 55%)'])
+
+  if (isMobile) {
+    return (
+      <section data-final-cta data-nav-theme="dark" className="relative h-[110svh] overflow-hidden bg-cocoa">
+        <StoryPicture slot="cta-final" alt="A celebration cake on a table" focalDesktop={{ x: 50, y: 55 }} focalMobile={{ x: 50, y: 55 }} loading="lazy" />
+        <ImageScrim variant="bottom" />
+        <div className="absolute bottom-[calc(16px+env(safe-area-inset-bottom))] left-4 right-4 z-10 rounded-[24px] border border-ivory/12 bg-cocoa/55 p-5 text-ivory backdrop-blur-[14px]">
+          <h2 className="font-display text-[clamp(2.75rem,12vw,4.25rem)] leading-[0.92]">So… what are we <em className="text-butter">celebrating?</em></h2>
+          <p className="mt-4 text-base text-ivory/92">Tell us what you are imagining, and let us make it memorable.</p>
+          <div className="mt-6 grid gap-2">
+            <a href={getWhatsAppUrl(whatsappMessages.custom)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-ivory text-sm text-cocoa"><MessageCircle size={16} /> Order on WhatsApp</a>
+            <TransitionLink to="/creations" className="flex min-h-12 items-center justify-center rounded-full border border-ivory/50 text-sm">Explore creations <ArrowRight className="ml-2" size={15} /></TransitionLink>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   return (
-    <section className="relative py-section overflow-hidden" id="final-cta" data-final-cta>
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cream via-ivory to-butter/20" />
-
-      <motion.div
-        ref={ref}
-        className="relative z-10 section-padding max-w-3xl mx-auto text-center"
-        initial={{ opacity: 0, y: 40 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <p className="label mb-4">LET'S CREATE SOMETHING</p>
-        <h2 className="font-display text-section text-cocoa mb-6">
-          So... what are we<br /> celebrating?
-        </h2>
-        <p className="text-warm-brown/60 text-base md:text-lg max-w-lg mx-auto mb-10 leading-relaxed">
-          Tell us what you're imagining, and let's make it something worth remembering.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={getWhatsAppUrl(whatsappMessages.custom)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp"
-          >
-            <MessageCircle size={18} />
-            Order on WhatsApp
-          </a>
-          <Link to="/creations" className="btn-secondary">
-            Explore creations
-            <ArrowRight size={16} />
-          </Link>
+    <section ref={ref} data-final-cta data-nav-theme="dark" className="h-[160vh] bg-ivory">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <motion.div className="absolute inset-0" style={{ clipPath: reduced ? 'circle(85vmax at 50% 55%)' : clip, WebkitClipPath: reduced ? 'circle(85vmax at 50% 55%)' : clip }}>
+          <motion.div className="absolute inset-0" initial={{ scale: 1.1 }} whileInView={{ scale: 1 }} transition={{ duration: 1.4, ease: [0.16,1,0.3,1] }}><StoryPicture slot="cta-final" alt="A celebration cake on a table" focalDesktop={{ x: 50, y: 55 }} focalMobile={{ x: 50, y: 55 }} loading="lazy" /></motion.div>
+          <ImageScrim variant="full" />
+        </motion.div>
+        <div className="absolute inset-0 z-10 flex items-center justify-center px-16 text-center text-ivory">
+          <div className="max-w-5xl">
+            <h2 className="font-display text-[clamp(2.75rem,7.5vw,7rem)] leading-[0.92] [text-shadow:0_1px_2px_rgba(0,0,0,.35),0_8px_32px_rgba(0,0,0,.35)]">So… what are we <em className="text-butter">celebrating?</em></h2>
+            <p className="mx-auto mt-5 max-w-lg text-base text-ivory/92">Tell us what you are imagining, and let us make it memorable.</p>
+            <div className="mt-8 flex justify-center gap-3">
+              <a href={getWhatsAppUrl(whatsappMessages.custom)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full bg-ivory px-6 text-sm text-cocoa"><MessageCircle size={16} /> Order on WhatsApp</a>
+              <TransitionLink to="/creations" className="flex min-h-12 items-center rounded-full border border-ivory/50 px-6 text-sm">Explore creations <ArrowRight className="ml-2" size={15} /></TransitionLink>
+            </div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

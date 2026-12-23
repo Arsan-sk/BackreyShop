@@ -1,26 +1,30 @@
 import { useEffect, useState } from 'react'
 import { MessageCircle, ShoppingBag } from 'lucide-react'
 import { getWhatsAppUrl, whatsappMessages } from '../data/siteData'
-import { Link } from 'react-router-dom'
+import TransitionLink from './TransitionLink'
 
 export default function MobileActionBar() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const update = () => {
-      const featured = document.getElementById('featured-creations')
-      const finalCta = document.querySelector('[data-final-cta]')
-      const featuredTop = featured?.getBoundingClientRect().top ?? Infinity
-      const finalRect = finalCta?.getBoundingClientRect()
-      const overFinal = finalRect ? finalRect.top < window.innerHeight * 0.8 && finalRect.bottom > 0 : false
-      setVisible(featuredTop < window.innerHeight * 0.8 && !overFinal)
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    let featuredVisible = false
+    let finalVisible = false
+    const update = () => setVisible(featuredVisible && !finalVisible)
+    const featuredObserver = new IntersectionObserver(([entry]) => {
+      featuredVisible = entry.isIntersecting
+      update()
+    }, { threshold: 0.08 })
+    const finalObserver = new IntersectionObserver(([entry]) => {
+      finalVisible = entry.isIntersecting
+      update()
+    }, { threshold: 0.08 })
+    const featured = document.getElementById('featured-creations')
+    const finalCta = document.querySelector('[data-final-cta]')
+    if (featured) featuredObserver.observe(featured)
+    if (finalCta) finalObserver.observe(finalCta)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      featuredObserver.disconnect()
+      finalObserver.disconnect()
     }
   }, [])
 
@@ -35,13 +39,13 @@ export default function MobileActionBar() {
         <MessageCircle size={16} />
         WhatsApp
       </a>
-      <Link
+      <TransitionLink
         to="/contact"
         className="btn-primary flex-1 text-xs !py-3 !rounded-xl"
       >
         <ShoppingBag size={16} />
         Order
-      </Link>
+      </TransitionLink>
     </div>
   )
 }

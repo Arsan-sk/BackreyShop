@@ -1,81 +1,52 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { classes as classesData, getWhatsAppUrl, whatsappMessages } from '../data/siteData'
+import useBreakpoint from '../lib/useBreakpoint'
+import TransitionLink from './TransitionLink'
 
 export default function ClassPreview() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
-  const enabledClasses = classesData.filter(c => c.enabled)
-
-  if (enabledClasses.length === 0) return null
+  const [open, setOpen] = useState(0)
+  const { isMobile } = useBreakpoint()
+  const enabled = classesData.filter((item) => item.enabled)
 
   return (
-    <section className="section-padding py-section bg-cocoa text-ivory" id="classes-preview">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Text */}
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="text-xs tracking-[0.25em] uppercase text-butter/60 mb-4">LEARN WITH US</p>
-            <h2 className="font-display text-section text-ivory mb-6">
-              Want to make it<br /> yourself?
-            </h2>
-            <p className="text-ivory/50 text-base md:text-lg leading-relaxed max-w-md mb-8">
-              Learn the techniques behind the cakes, from baking the layers to finishing the details. Hands-on classes for every skill level.
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              <Link to="/classes" className="btn-primary !bg-ivory !text-cocoa hover:!bg-butter inline-flex items-center gap-2">
-                Explore classes
-                <ArrowRight size={16} />
-              </Link>
-              <a
-                href={getWhatsAppUrl(whatsappMessages.classes)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp inline-flex items-center gap-2"
-              >
-                <MessageCircle size={16} />
-                Ask on WhatsApp
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Class Cards (preview) */}
-          <motion.div
-            className="grid gap-4"
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {enabledClasses.slice(0, 3).map((cls, i) => (
-              <motion.div
-                key={cls.id}
-                className="p-5 rounded-xl bg-ivory/5 border border-ivory/10 hover:bg-ivory/10 transition-colors duration-300"
-                initial={{ opacity: 0, x: 30 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.3 + i * 0.1, duration: 0.6 }}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-lg text-ivory mb-1">{cls.title}</h3>
-                    <p className="text-ivory/40 text-sm leading-relaxed line-clamp-2">{cls.description}</p>
-                    <div className="flex gap-3 mt-3">
-                      <span className="text-[10px] tracking-wider uppercase text-butter/60 px-2 py-0.5 rounded bg-butter/5">{cls.level}</span>
-                      <span className="text-[10px] tracking-wider uppercase text-ivory/30">{cls.format}</span>
+    <section data-nav-theme="dark" className="bg-cocoa px-4 py-20 text-ivory md:px-16 md:py-section">
+      <div className="mx-auto max-w-7xl">
+        <p className="text-xs tracking-[0.25em] text-butter/70">LEARN WITH US</p>
+        <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.95]">Want to make it yourself?</h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <TransitionLink to="/classes" className="flex min-h-12 items-center gap-2 rounded-full bg-ivory px-6 text-sm text-cocoa">Explore classes <ArrowRight size={15} /></TransitionLink>
+          <a href={getWhatsAppUrl(whatsappMessages.classes)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full border border-ivory/30 px-6 text-sm"><MessageCircle size={15} /> Ask on WhatsApp</a>
+        </div>
+        <div className="mt-12 divide-y divide-ivory/15">
+          {enabled.map((item, index) => (
+            <div key={item.id}>
+              <button type="button" onClick={() => setOpen(open === index ? -1 : index)} className="grid w-full min-h-[88px] grid-cols-[48px_1fr_auto] items-center text-left md:grid-cols-[96px_1fr_240px_44px]">
+                <span className="font-display text-[2.25rem] italic text-caramel md:text-[5rem]">0{index + 1}</span>
+                <span className="font-display text-xl md:text-[clamp(1.75rem,3.6vw,3.25rem)]">{item.title}</span>
+                <span className="hidden text-xs text-ivory/60 md:block">{item.level} · {item.format}</span>
+                <ArrowRight className={`justify-self-end transition-transform ${open === index ? 'rotate-90' : ''}`} size={18} />
+              </button>
+              <motion.div initial={false} animate={{ gridTemplateRows: open === index ? '1fr' : '0fr' }} className="grid transition-[grid-template-rows] duration-500">
+                <div className="overflow-hidden">
+                  {isMobile ? (
+                    <div className="pb-6">
+                      <img src={item.image} alt={item.title} loading="lazy" className="aspect-[16/10] w-full rounded-[18px] object-cover" />
+                      <p className="mt-4 text-sm leading-relaxed text-ivory/70">{item.description}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">{item.topics.map((topic) => <span key={topic} className="rounded-full border border-ivory/15 px-3 py-2 text-[11px]">{topic}</span>)}</div>
+                      <a href={getWhatsAppUrl(whatsappMessages.classes)} target="_blank" rel="noreferrer" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm"><MessageCircle size={16} /> Enquire on WhatsApp</a>
                     </div>
-                  </div>
-                  <ArrowRight size={16} className="text-ivory/20 flex-shrink-0 mt-1" />
+                  ) : (
+                    <div className="grid grid-cols-[240px_1fr] gap-8 pb-8">
+                      <img src={item.image} alt={item.title} loading="lazy" className="h-[320px] w-[240px] rounded-[18px] object-cover" />
+                      <div><p className="max-w-xl text-sm leading-relaxed text-cocoa/70">{item.description}</p><div className="mt-5 flex flex-wrap gap-2">{item.topics.map((topic) => <span key={topic} className="rounded-full border border-cocoa/15 px-3 py-2 text-xs text-cocoa">{topic}</span>)}</div></div>
+                    </div>
+                  )}
                 </div>
               </motion.div>
-            ))}
-          </motion.div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

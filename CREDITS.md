@@ -1,0 +1,13 @@
+# Photography credits
+
+The story and final-CTA photographs are sourced from Pexels and licensed under the Pexels License.
+
+| Slot | Pexels photo | Source |
+|---|---|---|
+| h0-landing | Anastasia Ilina-Makarova | https://www.pexels.com/photo/a-cake-with-berries-13058709/ |
+| h1-ingredients | Baking ingredients on a table | https://www.pexels.com/photo/baking-ingredients-on-a-table-13112020/ |
+| h2-mix | Delicious cake batter in stainless steel bowl | https://www.pexels.com/photo/delicious-cake-batter-in-stainless-steel-bowl-33775628/ |
+| h3-bake | Cake baking in a pan in the oven | https://www.pexels.com/photo/cake-baking-in-a-pan-in-the-oven-15780778/ |
+| h4-decorate | Person putting icing on a cake | https://www.pexels.com/photo/person-putting-icing-on-a-cake-8477968/ |
+| h5-celebrate | Cake and candle on table | https://www.pexels.com/photo/cake-and-candle-on-table-1959320/ |
+| cta-final | Decorated cake and candles on a table | https://www.pexels.com/photo/decorated-cake-and-candles-on-a-table-17132425/ |

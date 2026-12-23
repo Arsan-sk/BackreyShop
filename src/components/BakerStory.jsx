@@ -1,70 +1,57 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { bakerStory } from '../data/siteData'
+import useBreakpoint from '../lib/useBreakpoint'
+import TransitionLink from './TransitionLink'
+
+function StoryWord({ word, index, count, progress, reduced }) {
+  const opacity = useTransform(progress, [index / count, (index + 1) / count], [0.18, 1])
+  return <motion.span style={{ opacity: reduced ? 1 : opacity }} className="mr-[0.22em] inline-block">{word}</motion.span>
+}
 
 export default function BakerStory() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const sectionRef = useRef(null)
+  const textRef = useRef(null)
+  const reduced = useReducedMotion()
+  const { isMobile } = useBreakpoint()
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
+  const { scrollYProgress: textProgress } = useScroll({ target: textRef, offset: ['start 85%', 'end 55%'] })
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
+  const words = bakerStory.shortStory.split(' ')
+
+  if (isMobile) {
+    return (
+      <section ref={sectionRef} data-nav-theme="light" className="bg-ivory px-4 py-20">
+        <motion.div initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0)' }} viewport={{ once: true }} transition={{ duration: 1.1, ease: [0.16,1,0.3,1] }} className="aspect-[4/5] overflow-hidden rounded-[24px]">
+          <img src={bakerStory.image} alt="Hands decorating a cake" loading="lazy" className="h-full w-full object-cover" />
+        </motion.div>
+        <p className="label mt-10">THE BAKER</p>
+        <h2 className="mt-3 font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">It started in a home kitchen.</h2>
+        <p ref={textRef} className="mt-7 font-display text-[1.5rem] leading-snug">
+          {words.map((word, index) => <StoryWord key={index} word={word} index={index} count={words.length} progress={textProgress} reduced={reduced} />)}
+        </p>
+        <p className="mt-6 text-sm leading-relaxed text-warm-brown/60">{bakerStory.fullStory}</p>
+        <div className="mt-8 divide-y divide-warm-brown/10">
+          {bakerStory.values.map((value, index) => <div key={value} className="flex items-center gap-4 py-4"><span className="font-display text-[2.5rem] italic text-caramel">0{index + 1}</span><span className="text-sm">{value}</span></div>)}
+        </div>
+        <TransitionLink to="/about" className="mt-6 flex min-h-12 items-center justify-center rounded-full border border-cocoa text-sm">More about the baker <ArrowRight className="ml-2" size={15} /></TransitionLink>
+      </section>
+    )
+  }
 
   return (
-    <section className="section-padding py-section bg-ivory" id="baker-story">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-          {/* Image Side */}
-          <motion.div
-            ref={ref}
-            className="order-2 md:order-1"
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-cream shadow-xl shadow-cocoa/5">
-              <img
-                src={bakerStory.image}
-                alt="Artisan baker craft in kitchen"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </motion.div>
-
-          {/* Text Side */}
-          <motion.div
-            className="order-1 md:order-2"
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="label mb-4">THE BAKER</p>
-            <h2 className="font-display text-section text-cocoa mb-6">
-              It started in a<br /> home kitchen.
-            </h2>
-            <p className="text-body-lg text-warm-brown/70 mb-6 leading-relaxed">
-              {bakerStory.shortStory}
-            </p>
-            <p className="text-base text-warm-brown/50 mb-8 leading-relaxed">
-              {bakerStory.fullStory}
-            </p>
-
-            {/* Values */}
-            <div className="flex flex-wrap gap-3 mb-10">
-              {bakerStory.values.map((value, i) => (
-                <span
-                  key={i}
-                  className="px-4 py-2 rounded-full text-xs font-medium bg-cream text-warm-brown border border-warm-brown/10"
-                >
-                  {value}
-                </span>
-              ))}
-            </div>
-
-            <Link to="/about" className="btn-secondary inline-flex items-center gap-2">
-              More about the baker
-              <ArrowRight size={16} />
-            </Link>
-          </motion.div>
+    <section ref={sectionRef} data-nav-theme="light" className="h-[220vh] bg-ivory">
+      <div className="sticky top-0 grid h-[100svh] grid-cols-2 items-center gap-16 px-16">
+        <motion.div className="h-[72svh] overflow-hidden rounded-[24px]" initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0)' }} viewport={{ once: true }} transition={{ duration: 1.1 }}>
+          <motion.img src={bakerStory.image} alt="Hands-only baker story" loading="lazy" className="h-[112%] w-full object-cover" style={{ y: imageY }} />
+        </motion.div>
+        <div>
+          <p className="label">THE BAKER</p>
+          <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,5rem)] leading-[0.95]">It started in a home kitchen.</h2>
+          <p ref={textRef} className="mt-8 max-w-xl font-display text-[clamp(1.5rem,2.4vw,2.4rem)] leading-snug">
+            {words.map((word, index) => <StoryWord key={index} word={word} index={index} count={words.length} progress={textProgress} reduced={reduced} />)}
+          </p>
         </div>
       </div>
     </section>

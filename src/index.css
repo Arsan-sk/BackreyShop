@@ -34,6 +34,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -50,6 +51,16 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+picture img {
+  object-position: var(--focal-mobile-x) var(--focal-mobile-y);
+}
+
+@media (min-width: 768px) {
+  picture img {
+    object-position: var(--focal-desktop-x) var(--focal-desktop-y);
+  }
 }
 
 a {
