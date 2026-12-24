@@ -119,7 +119,7 @@ export default function Creations() {
       <section className="section-padding py-10 md:py-16 bg-ivory">
         <div className="max-w-7xl mx-auto">
           {/* Category Filter */}
-          <div className="category-filter sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 mb-8 bg-ivory/90 py-2 backdrop-blur md:top-20 md:mb-12">
+          <div className="category-filter mb-8 py-2 md:mb-12">
             <button
               onClick={() => setCategory('all')}
               className={`flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${

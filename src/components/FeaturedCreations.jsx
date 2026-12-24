@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { products, getWhatsAppUrl, whatsappMessages } from '../data/siteData'
@@ -55,23 +55,36 @@ function FeaturedDesktopCard({ product, index, count, progress, reduced }) {
 export default function FeaturedCreations() {
   const listRef = useRef(null)
   const ref = useRef(null)
+  const mobileSectionRef = useRef(null)
+  const mobileHeaderRef = useRef(null)
   const headerInView = useInView(ref, { once: true, margin: '-60px' })
   const reduced = useReducedMotion()
   const { isMobile } = useBreakpoint()
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start start', 'end end'] })
   const featured = products.filter((product) => product.featured && product.enabled).slice(0, 6)
 
+  useLayoutEffect(() => {
+    if (!isMobile || !mobileSectionRef.current || !mobileHeaderRef.current) return
+    const section = mobileSectionRef.current
+    const header = mobileHeaderRef.current
+    const updateHeight = () => section.style.setProperty('--stack-header-height', `${header.offsetHeight}px`)
+    updateHeight()
+    const observer = new ResizeObserver(updateHeight)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [isMobile])
+
   if (isMobile) {
     return (
-      <section id="featured-creations" data-nav-theme="light" className="-mt-px rounded-t-[32px] bg-ivory pb-16 pt-14">
-        <div ref={ref} className="px-4">
+      <section ref={mobileSectionRef} id="featured-creations" data-nav-theme="light" className="-mt-px rounded-t-[32px] bg-ivory pb-16">
+        <div ref={mobileHeaderRef} className="sticky top-0 z-20 bg-ivory px-4 pb-4 pt-5 sm:px-6">
           <p className="label mb-3">OUR CREATIONS</p>
           <h2 className="font-display text-[clamp(2.25rem,10vw,3.25rem)] leading-[0.95]">A little difficult to resist.</h2>
+          <p className="mt-3 text-xs tracking-wide text-warm-brown/55">Scroll through the stack</p>
         </div>
-        <p className="mt-5 px-4 text-xs tracking-wide text-warm-brown/55">Scroll through the stack</p>
         <div className="mt-5 space-y-6 px-4 pb-[15svh] sm:px-6">
           {featured.map((product, index) => (
-            <motion.article key={product.id} style={{ top: '15svh', zIndex: index + 1 }} className={`sticky flex h-[70svh] min-h-[420px] flex-col overflow-hidden rounded-[24px] shadow-[0_18px_50px_rgba(42,33,28,.12)] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
+            <motion.article key={product.id} style={{ top: 'max(15svh, var(--stack-header-height, 9rem))', height: 'min(70svh, calc(100svh - max(15svh, var(--stack-header-height, 9rem)) - 12px))', zIndex: index + 1 }} className={`sticky flex min-h-[340px] flex-col overflow-hidden rounded-[24px] shadow-[0_18px_50px_rgba(42,33,28,.12)] ${index % 3 === 0 ? 'bg-cream' : index % 3 === 1 ? 'bg-white' : 'bg-[#f1e1c5]'}`}>
               <div className="h-[38%] min-h-[170px] shrink-0 overflow-hidden">
                 <CreationImage src={product.imageUrl || product.images[0]} alt={product.name} className="h-full w-full object-cover" />
               </div>
