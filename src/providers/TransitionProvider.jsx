@@ -40,7 +40,7 @@ export default function TransitionProvider({ children }) {
           <motion.div className="pointer-events-auto fixed inset-0 z-[190] flex items-end" initial={{ opacity: 1 }}>
             {!reduced && window.innerWidth >= 768 && <motion.div className="absolute inset-0 bg-caramel" initial={{ y: '100%' }} animate={{ y: ['100%', '0%', '-100%'] }} transition={{ times: [0, 0.5, 1], duration: 1.5, ease: EASE_IN_OUT_QUART }} />}
             <motion.div className="absolute inset-0 bg-cocoa" initial={{ y: '100%' }} animate={{ y: ['100%', '0%', '-100%'] }} transition={{ times: [0, 0.5, 1], duration: window.innerWidth < 768 ? 0.95 : 1.5, ease: EASE_IN_OUT_QUART }} />
-            <div className="absolute inset-0 grid place-items-center font-display text-5xl text-ivory">Qashwa</div>
+            <div className="absolute inset-0 grid place-items-center font-display text-5xl text-ivory">Qashwa Cakes</div>
           </motion.div>
         )}
       </AnimatePresence>

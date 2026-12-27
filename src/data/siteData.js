@@ -5,7 +5,7 @@
 
 // ── Business ──
 export const business = {
-  name: 'Qashwa',
+  name: 'Qashwa Cakes',
   tagline: 'Handcrafted with love',
   description: 'Premium handcrafted cakes, desserts & baking classes from a home kitchen in Bhiwandi.',
   location: 'Temghar, Bhiwandi',
