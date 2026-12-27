@@ -6,6 +6,7 @@ import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import MobileActionBar from './components/MobileActionBar'
+import ShareButton from './components/ShareButton'
 import Home from './pages/Home'
 import Creations from './pages/Creations'
 import Classes from './pages/Classes'
@@ -42,6 +43,7 @@ export default function App() {
           </div>
           <Footer />
           <MobileActionBar />
+          <ShareButton />
         </div>
       </TransitionProvider>
     </SmoothScroll>

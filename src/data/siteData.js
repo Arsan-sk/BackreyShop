@@ -5,12 +5,12 @@
 
 // ── Business ──
 export const business = {
-  name: 'S19 Cakes',
+  name: 'Qashwa',
   tagline: 'Handcrafted with love',
   description: 'Premium handcrafted cakes, desserts & baking classes from a home kitchen in Bhiwandi.',
   location: 'Temghar, Bhiwandi',
-  phone: '+91 00000 00000',       // placeholder
-  whatsapp: '+910000000000',       // placeholder
+  phone: '+91 97622 16650',
+  whatsapp: '+919762216650',
   instagram: 'https://instagram.com/', // placeholder
   heroPoster: '/images/hero/poster.jpg',
   deliveryInfo: 'Delivery available in selected areas around Bhiwandi. Contact us for details.',
